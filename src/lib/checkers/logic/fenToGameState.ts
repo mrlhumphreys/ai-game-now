@@ -1,5 +1,5 @@
-import type GameState from '$lib/checkers/interfaces/GameState';
-import type Square from '$lib/checkers/interfaces/Square';
+import type GameState from '#lib/checkers/interfaces/GameState';
+import type Square from '#lib/checkers/interfaces/Square';
 
 // B:W21,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,6,7,9,10,11,12
 // --- W32 --- W31 --- W30 --- W29
@@ -116,9 +116,7 @@ const fenToGameState = function(fen: string): GameState | undefined {
     }
   });
 
-  // TODO: find unoccupied squares
   let occupiedSquareIds = squares.map(function(s) { return s.id; });
-  let unoccupiedSquareIds = [];
 
   let counter = 1;
 
@@ -142,3 +140,4 @@ const fenToGameState = function(fen: string): GameState | undefined {
 };
 
 export default fenToGameState
+

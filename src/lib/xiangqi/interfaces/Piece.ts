@@ -1,4 +1,4 @@
-import type PieceType from '$lib/xiangqi/types/PieceType';
+import type PieceType from '#lib/xiangqi/types/PieceType';
 
 interface Piece {
   id: number;
@@ -8,3 +8,4 @@ interface Piece {
 }
 
 export type { Piece as default };
+

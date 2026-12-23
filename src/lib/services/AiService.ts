@@ -1,5 +1,5 @@
-import stateSerializer from './stateSerializer'
 import moveParser from './moveParser'
+import stateSerializer from './stateSerializer'
 
 class AiService {
   url: string;

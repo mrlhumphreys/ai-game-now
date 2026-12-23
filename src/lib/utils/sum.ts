@@ -12,3 +12,4 @@ const sum = function<T>(array: Array<T>, callback: (e: T) => number): number {
 };
 
 export default sum;
+

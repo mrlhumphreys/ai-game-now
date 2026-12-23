@@ -1,4 +1,4 @@
-import type Stone from '$lib/go/interfaces/Stone';
+import type Stone from '#lib/go/interfaces/Stone';
 
 interface Point {
   id: string;
@@ -9,3 +9,4 @@ interface Point {
 }
 
 export type { Point as default };
+

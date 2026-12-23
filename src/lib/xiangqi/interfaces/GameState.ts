@@ -1,4 +1,4 @@
-import type Square from '$lib/xiangqi/interfaces/Square';
+import type Square from '#lib/xiangqi/interfaces/Square';
 
 interface GameState {
   currentPlayerNumber: number;
@@ -8,3 +8,4 @@ interface GameState {
 }
 
 export type { GameState as default };
+

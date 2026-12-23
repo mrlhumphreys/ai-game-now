@@ -4,3 +4,4 @@ interface CastleMove {
 }
 
 export type { CastleMove as default };
+

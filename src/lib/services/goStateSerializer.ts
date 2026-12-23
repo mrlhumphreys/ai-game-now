@@ -1,5 +1,5 @@
-import type GameState from '$lib/go/interfaces/GameState';
-import type Point from '$lib/go/interfaces/Point';
+import type GameState from '#lib/go/interfaces/GameState';
+import type Point from '#lib/go/interfaces/Point';
 
 // "PL[B]AB[cb]AW[de]XB[0]XW[0]
 // PL[W] or PL[B] - Player Turn
@@ -49,3 +49,4 @@ const goStateSerializer = function(state: GameState): string {
 };
 
 export default goStateSerializer
+

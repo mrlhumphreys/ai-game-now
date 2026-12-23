@@ -1,6 +1,6 @@
-import type Match from '$lib/backgammon/interfaces/Match';
-import type Piece from '$lib/backgammon/interfaces/Piece';
-import type Point from '$lib/backgammon/interfaces/Point';
+import type Match from '#lib/backgammon/interfaces/Match';
+import type Piece from '#lib/backgammon/interfaces/Piece';
+import type Point from '#lib/backgammon/interfaces/Point';
 
 interface SimplePoint {
   number: number | 'bar' | 'offBoard';
@@ -22,7 +22,7 @@ const pointPieces = function(matchState: Match): Array<SimplePiece> {
         pieceIndex: pieceIndex
       };
     });
-  }).flat().sort((a, b) => {
+  }).flat().sort((a: SimplePiece, b: SimplePiece) => {
     return a.piece.id - b.piece.id;
   });
 };
@@ -38,7 +38,7 @@ const barPieces = function(matchState: Match): Array<SimplePiece> {
     };
   });
 
-  let barTwoPieces = matchState.gameState.bar.pieces.filter((piece) => {
+  let barTwoPieces = matchState.gameState.bar.pieces.filter((piece: Piece) => {
     return piece.playerNumber === 2;
   }).map((piece: Piece, pieceIndex: number): SimplePiece => {
     return {

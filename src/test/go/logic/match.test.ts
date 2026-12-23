@@ -6,6 +6,9 @@ import passedMatch from '../fixtures/passedMatch';
 import winnerMatch from '../fixtures/winnerMatch';
 import endMatch from '../fixtures/endMatch';
 
+import type PlayerStat from '#lib/go/interfaces/PlayerStat';
+import type Point from '#lib/go/interfaces/Point';
+
 import {
   winner,
   playerScore,
@@ -86,7 +89,7 @@ describe('touchPoint', () => {
       let pointId = 'qc';
       let playerNumber = 1;
       touchPoint(match, playerNumber, pointId);
-      let point = match.gameState.points.find(function(p) { return p.id === pointId });
+      let point = match.gameState.points.find(function(p: Point) { return p.id === pointId });
       let stone = { id: 1, playerNumber: 1, chainId: 1 };
       if (point !== undefined) {
         expect(point.stone).toEqual(stone);
@@ -129,7 +132,7 @@ describe('touchPoint', () => {
       let pointId = 'ab';
       let playerNumber = 1;
       touchPoint(match, playerNumber, pointId);
-      let point = match.gameState.points.find(function(p) { return p.id === pointId });
+      let point = match.gameState.points.find(function(p: Point) { return p.id === pointId });
       let stone = { id: 2, playerNumber: 1, chainId: 2 };
       if (point !== undefined) {
         expect(point.stone).toEqual(stone);
@@ -155,7 +158,7 @@ describe('touchPass', () => {
       let match = defaultMatch();
       let playerNumber = 1;
       touchPass(match, playerNumber);
-      let playerStat = match.gameState.playerStats.find(function(ps) { return ps.playerNumber === playerNumber });
+      let playerStat = match.gameState.playerStats.find(function(ps: PlayerStat) { return ps.playerNumber === playerNumber });
       if (playerStat !== undefined) {
         expect(playerStat.passed).toBe(true);
       } else {
@@ -193,7 +196,7 @@ describe('touchPass', () => {
       let match = defaultMatch();
       let playerNumber = 2;
       touchPass(match, playerNumber);
-      let playerStat = match.gameState.playerStats.find(function(ps) { return ps.playerNumber === playerNumber });
+      let playerStat = match.gameState.playerStats.find(function(ps: PlayerStat) { return ps.playerNumber === playerNumber });
       if (playerStat !== undefined) {
         expect(playerStat.passed).toBe(false);
       } else {

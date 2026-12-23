@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import DieImage from '#lib/backgammon/DieImage.svelte'
 
   export let dice;

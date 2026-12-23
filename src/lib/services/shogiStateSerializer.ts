@@ -1,5 +1,5 @@
-import type GameState from '$lib/shogi/interfaces/GameState';
-import type PieceType from '$lib/shogi/types/PieceType';
+import type GameState from '#lib/shogi/interfaces/GameState';
+import type PieceType from '#lib/shogi/types/PieceType';
 
 function hasKey<O extends object>(obj: O, key: PropertyKey): key is keyof O {
   return key in obj;
@@ -143,3 +143,4 @@ const generateHand = function(state: GameState): string {
 };
 
 export default shogiStateSerializer
+

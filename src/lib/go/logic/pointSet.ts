@@ -7,26 +7,25 @@ import max from '#lib/utils/max';
 import min from '#lib/utils/min';
 import reject from '#lib/utils/reject';
 import uniq from '#lib/utils/uniq';
+
 import {
-  playerNumber as pointSetPlayerNumber
-} from '#lib/go/logic/pointSet';
-import {
+  addToTerritory,
+  captureStone,
+  clearTerritory,
   occupied as pointOccupied,
-  unoccupied as pointUnoccupied,
   occupiedBy as pointOccupiedBy,
   occupiedByOpponent as pointOccupiedByOpponent,
-  captureStone,
   place as pointPlace,
-  clearTerritory,
   unmarked,
-  addToTerritory
+  unoccupied as pointUnoccupied
 } from '#lib/go/logic/point';
+
+import { playerNumber as pointSetPlayerNumber } from '#lib/go/logic/pointSet';
+import { joinChain } from '#lib/go/logic/stone';
+
 import {
-  joinChain
-} from '#lib/go/logic/stone';
-import {
-  orthogonal,
-  magnitude
+  magnitude,
+  orthogonal
 } from '#lib/go/logic/vector';
 
 export const includes = function(points: Array<Point>, point: Point): boolean {
@@ -88,7 +87,7 @@ export const adjacent = function(points: Array<Point>, pointOrGroup: Point | Arr
       return (orthogonal(pointOrGroup, p) && magnitude(pointOrGroup, p) === 1);
     });
   }
-}
+};
 
 export const chains = function(points: Array<Point>, chainIds: Array<number> | null = null): Array<Array<Point>> {
   if (chainIds !== null) {

@@ -1,5 +1,5 @@
-import type GameState from '$lib/chess/interfaces/GameState';
-import type Piece from '$lib/chess/interfaces/Piece';
+import type GameState from '#lib/chess/interfaces/GameState';
+import type Piece from '#lib/chess/interfaces/Piece';
 
 function hasKey<O extends object>(obj: O, key: PropertyKey): key is keyof O {
   return key in obj;
@@ -52,21 +52,21 @@ const pieceToChar = function(piece: Piece): string {
 };
 
 const generateBoardState = function(state: GameState): string {
-  let rowCounter = 0; 
+  let rowCounter = 0;
   let columnCounter = 0;
   let boardState = '';
 
   while (rowCounter < 8) {
     let blankCounter = 0;
     while (columnCounter < 8) {
-      let square = state.squares.find(function(s) { return s.x === columnCounter && s.y === rowCounter; }); 
+      let square = state.squares.find(function(s) { return s.x === columnCounter && s.y === rowCounter; });
       if (square !== undefined && square.piece !== null) {
         if (blankCounter !== 0) {
           boardState = boardState + blankCounter;
         }
         let char = pieceToChar(square.piece);
         boardState = boardState + char;
-        blankCounter = 0;  
+        blankCounter = 0;
       } else {
         blankCounter += 1;
       }
@@ -75,7 +75,7 @@ const generateBoardState = function(state: GameState): string {
       if (columnCounter === 7) {
         if (blankCounter > 0) {
           boardState = boardState + blankCounter;
-        } 
+        }
         // if not the last row
         if (rowCounter !== 7) {
           boardState = boardState + '/';

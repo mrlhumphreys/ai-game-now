@@ -1,11 +1,7 @@
 import type Match from '#lib/shogi/interfaces/Match';
 
-import {
-  playersTurn as gameStatePlayersTurn
-} from '#lib/shogi/logic/gameState';
-import {
-  winner,
-} from '#lib/shogi/logic/match';
+import { playersTurn as gameStatePlayersTurn } from '#lib/shogi/logic/gameState';
+import { winner } from '#lib/shogi/logic/match';
 
 interface Result {
   name: string;
@@ -35,3 +31,4 @@ export const gameOver = function(match: Match): boolean {
 export const playersTurn = function(match: Match, playerNumber: number): boolean {
   return gameStatePlayersTurn(match.gameState, playerNumber);
 };
+

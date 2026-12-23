@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import ChessMatch from '#lib/chess/Match.svelte';
 </script>
 
@@ -6,7 +6,7 @@
  <header>
    <h1>Chess</h1>
  </header>
- 
+
  <main>
    <article class="match_container">
      <ChessMatch />
@@ -32,3 +32,4 @@
     @include responsive-full-width.styles;
   }
 </style>
+

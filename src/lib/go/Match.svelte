@@ -1,14 +1,16 @@
-<script>
+<script lang="ts">
   import { browser } from '$app/env';
   import { PUBLIC_AI_SERVICE_URL } from '$app/env/public';
 
+  import type Match from '#lib/go/interfaces/Match';
+  import type Move from '#lib/go/interfaces/Move';
+  import type Player from '#lib/go/interfaces/Player';
+
+  import AiService from '#lib/services/AiService';
   import exists from '#lib/utils/exists';
   import tossCoin from '#lib/utils/tossCoin';
-  import AiService from '#lib/services/AiService';
-  import MatchBar from '#lib/shared/MatchBar.svelte';
-  import Notification from '#lib/shared/Notification.svelte';
-  import ResetControl from '#lib/shared/ResetControl.svelte';
 
+  import buildMatchAttributes from '#lib/go/logic/buildMatchAttributes';
   import {
     touchPoint as matchTouchPoint,
     touchPass as matchTouchPass,
@@ -16,135 +18,157 @@
     gameOver,
     playerScore
   } from '#lib/go/logic/match';
+  import stonesWithContext from '#lib/go/logic/stonesWithContext';
 
-  import StoneImage from '#lib/go/StoneImage.svelte';
-  import PointControl from '#lib/go/PointControl.svelte';
+  import MatchBar from '#lib/shared/MatchBar.svelte';
+  import Notification from '#lib/shared/Notification.svelte';
   import PassControl from '#lib/go/PassControl.svelte';
   import PlayerStats from '#lib/go/PlayerStats.svelte';
-  import buildMatchAttributes from '#lib/go/logic/buildMatchAttributes';
+  import PointControl from '#lib/go/PointControl.svelte';
+  import ResetControl from '#lib/shared/ResetControl.svelte';
+  import StoneImage from '#lib/go/StoneImage.svelte';
 
-  export let playerNumber = undefined;
-  export let aiPlayerNumber = undefined;
-  export let matchState = undefined;
+  export let matchState: Match = getInitialMatchState();
+  export let playerNumber: number = getPlayerNumber(matchState);
+  export let aiPlayerNumber: number = getAiPlayerNumber(matchState);
 
   $: matchState;
   $: notification = matchState.notification;
   $: playerStats = matchState.gameState.playerStats;
   $: playerOneScore = playerScore(matchState, 1);
   $: playerTwoScore = playerScore(matchState, 2);
-  $: pointsWithStones = matchState.gameState.points.filter((point) => point.stone !== null).sort((a, b) => a.stone.id - b.stone.id);
+  $: stones = stonesWithContext(matchState.gameState);
   $: canPassState = canPass(matchState, playerNumber);
 
   // state
-  function saveState(state) {
+  function saveState(state: Match): boolean {
     matchState = state;
     if (browser) {
       let data = JSON.stringify(state);
       window.localStorage.setItem('go', data);
     }
+    return true;
   }
 
-  function getState() {
+  function getState(): Match | null {
     if (browser) {
       let data = window.localStorage.getItem('go');
-      return JSON.parse(data);
+      if (data !== null) {
+        return JSON.parse(data);
+      } else {
+        return null;
+      }
     } else {
       return null;
     }
   }
 
-  // setup functions
-
-  function setPlayers(state) {
-    state.players.forEach((p) => {
-      if ( p.name === "Player") {
-        playerNumber = p.playerNumber;
-      };
-      if ( p.name === "Computer") {
-        aiPlayerNumber = p.playerNumber;
-      };
-    });
-  }
-
-  function setState(state) {
-    setPlayers(state);
-    saveState(state);
-  };
-
-  function setDefaultState() {
-    let state = buildMatchAttributes();
-    setState(state);
-    if (aiPlayerNumber === 1) {
-      setTimeout(aiTurn, 2000);
+  // getters
+  function getPlayerNumber(state: Match): number {
+    let player = state.players.find((p: Player) => { return p.name === "Player" });
+    if (player !== undefined) {
+      return player.playerNumber;
+    } else {
+      return 1;
     }
   };
 
-  function setInitialMatchState() {
+  function getAiPlayerNumber(state: Match): number {
+    let player = state.players.find((p: Player) => { return p.name === "Computer" });
+    if (player !== undefined) {
+      return player.playerNumber;
+    } else {
+      return 2;
+    }
+  };
+
+  function getInitialMatchState(): Match {
     let state = getState();
 
     if (state !== null) {
-      setState(state);
+      return state;
     } else {
-      setDefaultState();
+      return buildMatchAttributes();
     }
   };
 
-  // setup
-  setInitialMatchState();
+  // initializers 
+  function initializeAiTurn(): boolean {
+    if (aiPlayerNumber === 1) {
+      setTimeout(aiTurn, 2000);
+    }
+    return true;
+  };
+
+  initializeAiTurn();
 
   // ai action functions
-  function aiMove(move) {
+  function aiMove(move: Move): boolean {
     if (move.pointId === 'tt') {
       matchTouchPass(matchState, aiPlayerNumber);
     } else {
       matchTouchPoint(matchState, aiPlayerNumber, move.pointId);
     }
-    saveState(matchState);
+    return saveState(matchState);
   };
 
-  function aiTurn() {
+  function aiTurn(): boolean {
     let aiService = new AiService(PUBLIC_AI_SERVICE_URL);
     let game = 'go';
-    aiService.postMove(game, matchState.gameState, (move) => {
+    aiService.postMove(game, matchState.gameState, (move: Move): boolean => {
       if (exists(move)) {
         let func = () => aiMove(move);
         setTimeout(func, 1500);
+        return true;
+      } else {
+        return false;
       }
-    }, (_) => {
-      // alert("Something went wrong. Please try again later.");
+    }, (_: any): boolean => {
+      if (browser) {
+        alert("Something went wrong. Please try again later.");
+      }
+      return true;
     });
+    return true;
   };
 
   // user action functions
-  function touchPoint(pointId) {
+  function touchPoint(pointId: string): boolean {
     matchTouchPoint(matchState, playerNumber, pointId);
     saveState(matchState);
 
-    let lastActionKind = exists(matchState.lastAction) && matchState.lastAction.kind
+    let lastActionKind = matchState.lastAction !== null && matchState.lastAction.kind
     if (lastActionKind === 'move' && !gameOver(matchState)) {
       aiTurn();
     }
+    return true;
   };
 
-  function touchPass() {
+  function touchPass(): boolean {
     matchTouchPass(matchState, playerNumber);
     saveState(matchState);
 
-    let lastActionKind = exists(matchState.lastAction) && matchState.lastAction.kind
+    let lastActionKind = matchState.lastAction !== null && matchState.lastAction.kind
     if (lastActionKind === 'pass' && !gameOver(matchState)) {
       aiTurn();
     }
+    return true;
   };
 
-  function touchReset() {
-    setDefaultState();
+  function touchReset(): boolean {
+    let state = buildMatchAttributes();
+    playerNumber = getPlayerNumber(state);
+    aiPlayerNumber = getAiPlayerNumber(state);
+    saveState(state);
+    initializeAiTurn();
+    return true;
   };
 </script>
 
 <div class="match go_match">
   <div class="go_board">
-    {#each pointsWithStones as point (point.id)}
-      <StoneImage point={point} pov={playerNumber} />
+    {#each stones as stone (stone.id)}
+      <StoneImage stone={stone.stone} point={stone.point} pov={playerNumber} />
     {/each}
 
     {#each matchState.gameState.points as point (point.id)}
@@ -190,3 +214,4 @@
     }
   }
 </style>
+

@@ -1,40 +1,44 @@
 import type Bar from '#lib/backgammon/interfaces/Bar';
+import type GameState from '#lib/backgammon/interfaces/GameState';
 import type OffBoard from '#lib/backgammon/interfaces/OffBoard';
 import type Point from '#lib/backgammon/interfaces/Point';
-import type GameState from '#lib/backgammon/interfaces/GameState';
 
 import {
-  hasPiecesOwnedByPlayer,
-  select as barSelect,
   deselect as barDeselect,
+  hasPiecesOwnedByPlayer,
   pop as barPop,
   push as barPush,
+  select as barSelect
 } from '#lib/backgammon/logic/bar';
+
 import {
-  piecesOwnedByPlayer,
-  hasAllOfPlayersPieces
+  findByNumber as diceFindByNumber,
+  highestUnused,
+  roll as diceRoll,
+  unused,
+  use
+} from '#lib/backgammon/logic/diceSet';
+
+import {
+  hasAllOfPlayersPieces,
+  piecesOwnedByPlayer
 } from '#lib/backgammon/logic/offBoard';
+
 import {
   enemyBlot,
   pop as pointPop,
   push as pointPush
 } from '#lib/backgammon/logic/point';
+
 import {
-  roll as diceRoll,
-  unused,
-  findByNumber as diceFindByNumber,
-  highestUnused,
-  use
-} from '#lib/backgammon/logic/diceSet';
-import {
-  selected,
   findByNumber,
+  cannotBearOff,
+  deselect as pointDeselect,
   destinations,
   ownedByPlayer,
-  somePiecesNotHome,
-  cannotBearOff,
   select as pointSelect,
-  deselect as pointDeselect
+  selected,
+  somePiecesNotHome
 } from '#lib/backgammon/logic/pointSet';
 
 export const selectedPoint = function(gameState: GameState): Point | Bar | undefined {
@@ -205,3 +209,4 @@ export const clearDice = function(gameState: GameState): boolean {
   ];
   return true;
 };
+

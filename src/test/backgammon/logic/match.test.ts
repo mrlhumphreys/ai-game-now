@@ -13,6 +13,9 @@ import moveIncompleteMatch from '../fixtures/moveIncompleteMatch';
 import moveUnselectedMatch from '../fixtures/moveUnselectedMatch';
 import fromPointDiceRollMismatchMatch from '../fixtures/fromPointDiceRollMismatchMatch';
 
+import type Die from '#lib/backgammon/interfaces/Die';
+import type Point from '#lib/backgammon/interfaces/Point';
+
 import {
   winner,
   passable,
@@ -61,7 +64,7 @@ describe('touchDice', () => {
       let match = defaultMatch();
       let playerNumber = 1;
       touchDice(match, playerNumber);
-      match.gameState.dice.forEach((d) => {
+      match.gameState.dice.forEach((d: Die) => {
         expect(d.number).toBeGreaterThanOrEqual(1);
         expect(d.number).toBeLessThanOrEqual(6);
       });
@@ -122,7 +125,7 @@ describe('touchPoint', () => {
       let touchedId = 4;
       touchPoint(match, playerNumber, touchedId);
 
-      let fromPoint = match.gameState.points.find((p) => {
+      let fromPoint = match.gameState.points.find((p: Point) => {
         return p.number === 1;
       });
       if (fromPoint !== undefined) {
@@ -131,7 +134,7 @@ describe('touchPoint', () => {
         expect(fromPoint).not.toBe(undefined);
       }
 
-      let toPoint = match.gameState.points.find((p) => {
+      let toPoint = match.gameState.points.find((p: Point) => {
         return p.number === touchedId;
       });
       if (toPoint !== undefined) {
@@ -202,7 +205,7 @@ describe('touchPoint', () => {
       let playerNumber = 1;
       let touchedId = 4;
       touchPoint(match, playerNumber, touchedId);
-      let fromPoint = match.gameState.points.find((p) => {
+      let fromPoint = match.gameState.points.find((p: Point) => {
         return p.number === 1;
       });
 
@@ -221,7 +224,7 @@ describe('touchPoint', () => {
       let touchedId = 5;
       touchPoint(match, playerNumber, touchedId);
 
-      let fromPoint = match.gameState.points.find((p) => {
+      let fromPoint = match.gameState.points.find((p: Point) => {
         return p.number === 1;
       });
       if (fromPoint !== undefined) {
@@ -230,7 +233,7 @@ describe('touchPoint', () => {
         expect(fromPoint).not.toBe(undefined);
       }
 
-      let toPoint = match.gameState.points.find((p) => {
+      let toPoint = match.gameState.points.find((p: Point) => {
         return p.number === touchedId;
       });
       if (toPoint !== undefined) {
@@ -269,7 +272,7 @@ describe('touchPoint', () => {
       let touchedId = 5;
       touchPoint(match, playerNumber, touchedId);
 
-      let fromPoint = match.gameState.points.find((p) => {
+      let fromPoint = match.gameState.points.find((p: Point) => {
         return p.number === 1;
       });
       if (fromPoint !== undefined) {
@@ -295,7 +298,7 @@ describe('touchPoint', () => {
       let playerNumber = 1;
       let touchedId = 1;
       touchPoint(match, playerNumber, touchedId);
-      let point = match.gameState.points.find((p) => {
+      let point = match.gameState.points.find((p: Point) => {
         return p.number === touchedId;
       });
 
@@ -322,7 +325,7 @@ describe('touchPoint', () => {
       let playerNumber = 1;
       let touchedId = 5;
       touchPoint(match, playerNumber, touchedId);
-      let point = match.gameState.points.find((p) => {
+      let point = match.gameState.points.find((p: Point) => {
         return p.number === touchedId;
       });
 

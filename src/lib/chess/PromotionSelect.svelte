@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import PromotionOption from '#lib/chess/PromotionOption.svelte';
 
   export let display;
@@ -69,3 +69,4 @@
     }
   }
 </style>
+

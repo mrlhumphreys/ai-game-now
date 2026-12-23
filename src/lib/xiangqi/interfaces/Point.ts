@@ -4,3 +4,4 @@ interface Point {
 }
 
 export type { Point as default };
+

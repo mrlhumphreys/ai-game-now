@@ -1,6 +1,6 @@
-import type GameState from '$lib/chess/interfaces/GameState';
-import type Piece from '$lib/chess/interfaces/Piece';
-import type CastleMove from '$lib/chess/interfaces/CastleMove';
+import type GameState from '#lib/chess/interfaces/GameState';
+import type Piece from '#lib/chess/interfaces/Piece';
+import type CastleMove from '#lib/chess/interfaces/CastleMove';
 
 const parsePiece = function(char: string, id: number): Piece | null {
   switch(char) {

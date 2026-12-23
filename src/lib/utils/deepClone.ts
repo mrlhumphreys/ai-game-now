@@ -3,3 +3,4 @@ const deepClone = function<T>(obj: T): T {
 };
 
 export default deepClone;
+

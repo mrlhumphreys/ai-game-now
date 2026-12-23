@@ -1,5 +1,4 @@
-import exists from '../utils/exists'
-import type GameState from '$lib/checkers/interfaces/GameState';
+import type GameState from '#lib/checkers/interfaces/GameState';
 
 const checkersStateSerializer = function(state: GameState) {
   let player = state.currentPlayerNumber === 1 ? 'B' : 'W';

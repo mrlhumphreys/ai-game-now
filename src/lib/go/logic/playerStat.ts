@@ -1,4 +1,4 @@
-import type PlayerStat from '$lib/go/interfaces/PlayerStat';
+import type PlayerStat from '#lib/go/interfaces/PlayerStat';
 
 export const markAsPassed = function(playerStat: PlayerStat): boolean {
   playerStat.passed = true;
@@ -13,5 +13,5 @@ export const markAsContinuing = function(playerStat: PlayerStat): boolean {
 export const addToPrisonerCount = function(playerStat: PlayerStat, number: number): number {
   playerStat.prisonerCount += number;
   return playerStat.prisonerCount;
-}
+};
 

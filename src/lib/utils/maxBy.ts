@@ -6,3 +6,4 @@ const maxBy = function<T>(array: Array<T>, callback: (e: T) => number): T | unde
 };
 
 export default maxBy;
+

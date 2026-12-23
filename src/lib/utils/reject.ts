@@ -5,3 +5,4 @@ const reject = function<T>(array: Array<T>, callback: (e: T) => boolean): Array<
 };
 
 export default reject;
+

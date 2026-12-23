@@ -1,4 +1,4 @@
-import type Piece from '$lib/checkers/interfaces/Piece';
+import type Piece from '#lib/checkers/interfaces/Piece';
 
 interface Square {
   id: number;
@@ -9,3 +9,4 @@ interface Square {
 }
 
 export type { Square as default };
+

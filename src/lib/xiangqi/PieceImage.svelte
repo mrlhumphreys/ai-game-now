@@ -1,4 +1,7 @@
-<script>
+<script lang="ts">
+  import type Piece from '#lib/xiangqi/interfaces/Piece';
+  import type PieceType from '#lib/xiangqi/types/PieceType';
+
   import calculatePositionClass from '#lib/utils/calculatePositionClass';
 
   const RED_PIECE_CHARACTERS = {
@@ -23,7 +26,7 @@
 
   const PLAYER_COLOURS = ['',"#CF0000", "#303030"];
 
-  export let piece;
+  export let piece: Piece;
   export let pov;
   export let square;
 
@@ -31,7 +34,7 @@
 
   $: positionClass = calculatePositionClass(square, pov, 9, 10);
   $: backgroundColour = piece.selected ? '#ffffff' : '#3cc5de';
-  $: character = piece.playerNumber === 1 ? RED_PIECE_CHARACTERS[piece.type] : BLACK_PIECE_CHARACTERS[piece.type];
+  $: character = piece.playerNumber === 1 ? RED_PIECE_CHARACTERS[piece.type as PieceType] : BLACK_PIECE_CHARACTERS[piece.type as PieceType];
   $: characterColour = PLAYER_COLOURS[piece.playerNumber];
 </script>
 
@@ -58,3 +61,4 @@
     z-index: 1;
   }
 </style>
+

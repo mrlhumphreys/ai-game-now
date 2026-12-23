@@ -1,11 +1,11 @@
-import type Piece from '#lib/shogi/interfaces/Piece';
 import type Hand from '#lib/shogi/interfaces/Hand';
+import type Piece from '#lib/shogi/interfaces/Piece';
 
 import {
   demote,
-  switchPlayer,
+  deselect,
   select,
-  deselect
+  switchPlayer
 } from '#lib/shogi/logic/piece';
 
 export const hasPiece = function(hand: Hand, id: number): boolean {
@@ -67,3 +67,4 @@ export const deselectPiece = function(hand: Hand, pieceId: number): boolean {
     return false;
   }
 };
+

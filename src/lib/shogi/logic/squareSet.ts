@@ -1,34 +1,36 @@
-import type Square from '#lib/shogi/interfaces/Square';
 import type GameState from '#lib/shogi/interfaces/GameState';
+import type Square from '#lib/shogi/interfaces/Square';
 
 import uniqArr from '#lib/utils/uniq';
 
 import opposingPlayer from '#lib/shogi/logic/opposingPlayer';
+
 import {
-  add
-} from '#lib/shogi/logic/point';
+  captureSquares,
+  destinations
+} from '#lib/shogi/logic/piece';
+
+import { add } from '#lib/shogi/logic/point';
+
 import {
-  distance as vectorDistance,
-  direction as vectorDirection,
-  directionY,
+  notOccupiedByPieceType as squareNotOccupiedByPieceType,
+  occupiedByPieceType as squareOccupiedByPieceType,
+  occupiedByPlayer as squareOccupiedByPlayer,
+  point,
+  unoccupied as squareUnoccupied,
+  unoccupiedOrOccupiedByOpponentOf as squareUnoccupiedOrOccupiedByOpponentOf
+} from '#lib/shogi/logic/square';
+
+import {
   absDx,
   absDy,
   diagonal as vectorDiagonal,
+  direction as vectorDirection,
+  directionY,
+  distance as vectorDistance,
   orthogonal as vectorOrthogonal,
   orthogonalOrDiagonal as vectorOrthogonalOrDiagonal
 } from '#lib/shogi/logic/vector';
-import {
-  destinations,
-  captureSquares
-} from '#lib/shogi/logic/piece';
-import {
-  occupiedByPieceType as squareOccupiedByPieceType,
-  notOccupiedByPieceType as squareNotOccupiedByPieceType,
-  occupiedByPlayer as squareOccupiedByPlayer,
-  unoccupied as squareUnoccupied,
-  unoccupiedOrOccupiedByOpponentOf as squareUnoccupiedOrOccupiedByOpponentOf,
-  point
-} from '#lib/shogi/logic/square';
 
 // operators
 
@@ -238,3 +240,4 @@ export const threatenedBy = function(squares: Array<Square>, playerNumber: numbe
     }
   }).flat());
 };
+

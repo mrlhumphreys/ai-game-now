@@ -1,29 +1,29 @@
-import type Square from '#lib/checkers/interfaces/Square';
 import type Piece from '#lib/checkers/interfaces/Piece';
+import type Square from '#lib/checkers/interfaces/Square';
+
+import { direction as pieceDirection } from '#lib/checkers/logic/piece';
+import { add } from '#lib/checkers/logic/point';
 
 import { 
+  deselect,
+  occupied as squareOccupied,
+  occupiedByOpponentOf as squareOccupiedByOpponentOf,
   occupiedByPlayer as squareOccupiedByPlayer, 
   point,
-  occupied as squareOccupied,
-  unoccupied as squareUnoccupied,
-  occupiedByOpponentOf as squareOccupiedByOpponentOf,
   possibleJumps,
   possibleMoves,
-  deselect,
-  unmark
+  unmark,
+  unoccupied as squareUnoccupied
 } from '#lib/checkers/logic/square';
+
 import { 
-  direction as pieceDirection
-} from '#lib/checkers/logic/piece';
-import { 
-  distance,
-  directionY,
+  diagonal as vectorDiagonal,
   direction as vectorDirection,
-  orthogonalOrDiagonal as vectorOrthogonalOrDiagonal,
+  directionY,
+  distance,
   orthogonal as vectorOrthogonal,
-  diagonal as vectorDiagonal
+  orthogonalOrDiagonal as vectorOrthogonalOrDiagonal
 } from '#lib/checkers/logic/vector';
-import { add } from '#lib/checkers/logic/point';
 
 export const findById = function(squares: Array<Square>, id: number): Square | undefined {
   return squares.find(function(s) {
@@ -191,10 +191,9 @@ export const deselectSquares = function(squares: Array<Square>): boolean {
 };
 
 export const unmarkSquares = function(squares: Array<Square>) {
-  let square = squares.find(function(s) { return s.marked; });
-  if (square !== undefined) {
-    return unmark(square);
-  } else {
-    return true;
-  }
+  let markedSquares = squares.filter(function(s) { return s.marked; });
+  return markedSquares.every(function(s) {
+    return unmark(s);
+  });
 };
+

@@ -1,4 +1,4 @@
-import type PieceType from '$lib/shogi/types/PieceType';
+import type PieceType from '#lib/shogi/types/PieceType';
 
 interface Piece {
   id: number;
@@ -8,3 +8,4 @@ interface Piece {
 }
 
 export type { Piece as default };
+

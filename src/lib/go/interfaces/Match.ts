@@ -1,6 +1,6 @@
-import type GameState from '$lib/go/interfaces/GameState';
-import type Player from '$lib/go/interfaces/Player';
-import type Action from '$lib/go/interfaces/Action';
+import type Action from '#lib/go/interfaces/Action';
+import type GameState from '#lib/go/interfaces/GameState';
+import type Player from '#lib/go/interfaces/Player';
 
 interface Match {
   id: number;
@@ -11,3 +11,4 @@ interface Match {
 }
 
 export type { Match as default };
+

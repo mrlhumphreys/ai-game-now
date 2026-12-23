@@ -6,12 +6,11 @@ interface Result {
 }
 
 import {
-  playersTurn as gameStatePlayersTurn ,
-  movePhase as gameStateMovePhase
+  movePhase as gameStateMovePhase,
+  playersTurn as gameStatePlayersTurn
 } from '#lib/backgammon/logic/gameState';
-import {
-  winner as matchWinner
-} from '#lib/backgammon/logic/match';
+
+import { winner as matchWinner } from '#lib/backgammon/logic/match';
 
 export const getRollResult = function(match: Match, playerNumber: number): Result {
   if (winner(match)) {
@@ -40,3 +39,4 @@ export const playersTurn = function(match: Match, playerNumber: number): boolean
 export const movePhase = function(match: Match): boolean {
   return gameStateMovePhase(match.gameState);
 };
+

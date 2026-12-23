@@ -1,14 +1,15 @@
-<script>
+<script lang="ts">
+  import calculateBackgroundColour from '#lib/utils/calculateBackgroundColour';
   import calculatePositionClass from '#lib/utils/calculatePositionClass';
   import calculateStrokeColour from '#lib/utils/calculateStrokeColour';
-  import calculateBackgroundColour from '#lib/utils/calculateBackgroundColour';
 
+  export let stone;
   export let point;
   export let pov;
 
-  let colour = calculateStrokeColour(point.stone.playerNumber);
+  let colour = calculateStrokeColour(stone.playerNumber);
   let positionClass = calculatePositionClass(point, pov, 19, 19);
-  let background = calculateBackgroundColour(point.stone.playerNumber, false);
+  let background = calculateBackgroundColour(stone.playerNumber, false);
 </script>
 
 <div class={ 'stone ' + positionClass }>

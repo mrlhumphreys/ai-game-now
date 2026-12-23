@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import MatchBarButton from '#lib/shared/MatchBarButton.svelte';
 
   export let canPass;

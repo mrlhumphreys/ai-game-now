@@ -1,6 +1,6 @@
 import type GameState from '#lib/xiangqi/interfaces/GameState';
 import type Square from '#lib/xiangqi/interfaces/Square';
-import type PieceType from '#lib/xiangqi/types/PieceType';
+import type Move from '#lib/xiangqi/interfaces/Move';
 
 import exists from '#lib/utils/exists';
 
@@ -20,19 +20,6 @@ const FILE_TO_X = {
   '9': 0
 };
 
-const RANK_TO_Y = {
-  '1': 0,
-  '2': 1,
-  '3': 2,
-  '4': 3,
-  '5': 4,
-  '6': 5,
-  '7': 6,
-  '8': 7,
-  '9': 8,
-  '10': 9
-};
-
 const PIECE_MAP = {
   '1': 'soldier' as const,
   '2': 'soldier' as const,
@@ -47,11 +34,6 @@ const PIECE_MAP = {
   'K': 'king' as const,
   'C': 'cannon' as const
 };
-
-const MIN_X = 0;
-const MAX_X = 8;
-const MIN_Y = 0;
-const MAX_Y = 9;
 
 // Reference:
 // Piece
@@ -74,11 +56,6 @@ interface MoveComponents {
   fromFileOrRank: string | undefined;
   direction: string | undefined;
   distanceOrFile: string | undefined;
-}
-
-interface Move {
-  fromId: string | null;
-  toId: string;
 }
 
 const extractComponents = function(move: string): MoveComponents | null {
@@ -104,17 +81,17 @@ const findFrom = function(movingPiece: string | undefined, state: GameState, fro
     if (['1','2','3','4','5'].includes(movingPiece) && fromFileOrRank !== undefined && hasKey(FILE_TO_X, fromFileOrRank)) {
       let x = FILE_TO_X[fromFileOrRank];
       potentialFroms = state.squares.filter((s) => {
-        return s.piece && s.piece.type === pieceType && s.piece.playerNumber === state.currentPlayerNumber && s.x === x; 
+        return s.piece && s.piece.type === pieceType && s.piece.playerNumber === state.currentPlayerNumber && s.x === x;
       });
     } else {
       potentialFroms = state.squares.filter((s) => {
-        return s.piece && s.piece.type === pieceType && s.piece.playerNumber === state.currentPlayerNumber; 
+        return s.piece && s.piece.type === pieceType && s.piece.playerNumber === state.currentPlayerNumber;
       });
     }
 
     potentialFroms.sort((a, b) => {
       // sort depending on player - first is forward
-      // player 1 - lowest y first 
+      // player 1 - lowest y first
       // player 2 - highest y first
       if (state.currentPlayerNumber === 1) {
         return a.y - b.y;
@@ -177,7 +154,7 @@ const findTo = function(fromX: number, fromY: number, playerNumber: number, movi
   let toX = newX(movingPiece, fromX, direction, distanceOrFile);
   let toY = newY(movingPiece, state.currentPlayerNumber, fromX, fromY, direction, distanceOrFile);
   let moveTo = state.squares.find((s) => {
-    return s.x === toX && s.y === toY; 
+    return s.x === toX && s.y === toY;
   });
   return moveTo;
 };
@@ -238,7 +215,7 @@ const newY = function(movingPiece: string | undefined, playerNumber: number, fro
               }
             }
           default:
-            return fromY; 
+            return fromY;
         }
       case 'elephant':
         switch(direction) {
@@ -309,7 +286,7 @@ const xiangqiMoveParser = function(move: string, state: GameState): Move | null 
       if (moveTo !== undefined) {
         return {
           fromId: moveFrom.id,
-          toId: moveTo.id 
+          toId: moveTo.id
         };
       } else {
         // no to found
@@ -326,3 +303,4 @@ const xiangqiMoveParser = function(move: string, state: GameState): Move | null 
 };
 
 export default xiangqiMoveParser
+

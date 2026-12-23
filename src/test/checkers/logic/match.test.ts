@@ -7,6 +7,8 @@ import firstLegCompleteMatch from '../fixtures/firstLegCompleteMatch';
 import firstLegIncompleteMatch from '../fixtures/firstLegIncompleteMatch';
 import lastActionMatch from '../fixtures/lastActionMatch';
 
+import type Square from '#lib/checkers/interfaces/Square';
+
 import { 
   winner,
   touchSquare,
@@ -54,7 +56,7 @@ describe('touchSquare', () => {
     it('must deselects squares', () => {
       let match = firstLegIncompleteMatch();
       touchSquare(match, 1, 15);
-      match.gameState.squares.forEach((s) => {
+      match.gameState.squares.forEach((s: Square) => {
         if (s.piece !== null) {
           expect(s.piece.selected).toBe(false);
         }
@@ -73,7 +75,7 @@ describe('touchSquare', () => {
       let match = firstLegIncompleteMatch();
       let touchedSquareId = 14; 
       touchSquare(match, 1, touchedSquareId);
-      let square = match.gameState.squares.find((s) => {
+      let square = match.gameState.squares.find((s: Square) => {
         return s.id === touchedSquareId;
       });
 
@@ -108,7 +110,7 @@ describe('touchSquare', () => {
 
       touchSquare(match, 1, touchedSquareId);
 
-      let from = match.gameState.squares.find((s) => {
+      let from = match.gameState.squares.find((s: Square) => {
         return s.id === fromId;
       });
       if (from !== undefined) {
@@ -117,7 +119,7 @@ describe('touchSquare', () => {
         expect(from).not.toBe(undefined);
       }
 
-      let to = match.gameState.squares.find((s) => {
+      let to = match.gameState.squares.find((s: Square) => {
         return s.id === touchedSquareId;
       });
       if (to !== undefined) {
@@ -164,7 +166,7 @@ describe('touchSquare', () => {
       let match = defaultMatch();
       let touchedSquareId = 11;
       touchSquare(match, 1, touchedSquareId);
-      let square = match.gameState.squares.find((s) => {
+      let square = match.gameState.squares.find((s: Square) => {
         return s.id === touchedSquareId;
       });
       if (square !== undefined && square.piece !== null) {

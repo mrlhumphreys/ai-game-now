@@ -1,40 +1,42 @@
-import type Square from '#lib/xiangqi/interfaces/Square';
 import type Conditions from '#lib/xiangqi/interfaces/Conditions';
 import type GameState from '#lib/xiangqi/interfaces/GameState';
+import type Square from '#lib/xiangqi/interfaces/Square';
 
 import uniqArr from '#lib/utils/uniq';
 
 import opposingPlayer from '#lib/xiangqi/logic/opposingPlayer';
+
 import {
-  add
-} from '#lib/xiangqi/logic/point';
+  captureSquares,
+  destinations
+} from '#lib/xiangqi/logic/piece';
+
+import { add } from '#lib/xiangqi/logic/point';
+
 import {
-  distance as vectorDistance,
-  direction as vectorDirection,
-  directionY,
-  dx,
-  dy,
+  notOccupiedByPieceType as squareNotOccupiedByPieceType,
+  occupied as squareOccupied,
+  occupiedByOpponentOf as squareOccupiedByOpponentOf,
+  occupiedByPieceType as squareOccupiedByPieceType,
+  occupiedByPlayer as squareOccupiedByPlayer,
+  point,
+  unoccupied as squareUnoccupied,
+  unoccupiedOrOccupiedByOpponentOf as squareUnoccupiedOrOccupiedByOpponentOf
+} from '#lib/xiangqi/logic/square';
+
+import {
   absDx,
   absDy,
   diagonal as vectorDiagonal,
+  direction as vectorDirection,
+  directionY,
+  distance as vectorDistance,
+  dx,
+  dy,
+  notOrthogonalOrDiagonal as vectorNotOrthogonalOrDiagonal,
   orthogonal as vectorOrthogonal,
-  orthogonalOrDiagonal as vectorOrthogonalOrDiagonal,
-  notOrthogonalOrDiagonal as vectorNotOrthogonalOrDiagonal
+  orthogonalOrDiagonal as vectorOrthogonalOrDiagonal
 } from '#lib/xiangqi/logic/vector';
-import {
-  destinations,
-  captureSquares
-} from '#lib/xiangqi/logic/piece';
-import {
-  occupiedByPieceType as squareOccupiedByPieceType,
-  notOccupiedByPieceType as squareNotOccupiedByPieceType,
-  occupiedByPlayer as squareOccupiedByPlayer,
-  unoccupied as squareUnoccupied,
-  occupied as squareOccupied,
-  unoccupiedOrOccupiedByOpponentOf as squareUnoccupiedOrOccupiedByOpponentOf,
-  occupiedByOpponentOf as squareOccupiedByOpponentOf,
-  point
-} from '#lib/xiangqi/logic/square';
 
 // operators
 
@@ -110,7 +112,7 @@ export const occupiedByOpponentOf = function(squares: Array<Square>, playerNumbe
   });
 };
 
-export const unoccupied = function(squares: Array<Square>, playerNumber: number): Array<Square> {
+export const unoccupied = function(squares: Array<Square>): Array<Square> {
   return squares.filter((s) => {
     return squareUnoccupied(s);
   });
@@ -349,3 +351,4 @@ export const threatenedBy = function(squares: Array<Square>, playerNumber: numbe
     }
   }).flat());
 };
+

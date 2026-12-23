@@ -1,29 +1,29 @@
-import type Square from '#lib/xiangqi/interfaces/Square';
 import type GameState from '#lib/xiangqi/interfaces/GameState';
+import type Square from '#lib/xiangqi/interfaces/Square';
 
-import diff from '#lib/utils/diff';
 import deepClone from '#lib/utils/deepClone';
+import diff from '#lib/utils/diff';
+
+import { destinations } from '#lib/xiangqi/logic/piece';
 
 import {
-  destinations,
-} from '#lib/xiangqi/logic/piece';
-import {
-  occupied,
   addPiece,
+  deselect,
+  occupied,
   removePiece,
-  select,
-  deselect
+  select
 } from '#lib/xiangqi/logic/square';
+
 import {
-  findSelected,
+  between,
+  excludingPieceType,
   findById,
   findKingForPlayer,
+  findSelected,
   threatenedBy,
   threatsToSquare,
-  pinnedToSquare,
-  between,
   occupiedByPlayer,
-  excludingPieceType
+  pinnedToSquare
 } from '#lib/xiangqi/logic/squareSet';
 
 export const gameOver = function(gameState: GameState): boolean {
@@ -159,7 +159,7 @@ export const winner = function(gameState: GameState): number | null {
 
 export const opponentOf = function(playerNumber: number): number {
   return playerNumber === 1 ? 2 : 1;
-}
+};
 
 export const opponent = function(gameState: GameState): number {
   return opponentOf(gameState.currentPlayerNumber);
@@ -230,3 +230,4 @@ export const passTurn = function(gameState: GameState): boolean {
   }
   return true;
 };
+

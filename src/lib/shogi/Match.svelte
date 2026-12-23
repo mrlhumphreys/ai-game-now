@@ -1,99 +1,110 @@
-<script>
+<script lang="ts">
   import { browser } from '$app/env';
   import { PUBLIC_AI_SERVICE_URL } from '$app/env/public';
 
+  import type Match from '#lib/shogi/interfaces/Match';
+  import type Move from '#lib/shogi/interfaces/Move';
+  import type Player from '#lib/shogi/interfaces/Player';
+
+  import AiService from '#lib/services/AiService';
   import exists from '#lib/utils/exists';
   import tossCoin from '#lib/utils/tossCoin';
-  import AiService from '#lib/services/AiService';
-  import MatchBar from '#lib/shared/MatchBar.svelte';
-  import Notification from '#lib/shared/Notification.svelte';
-  import ResetControl from '#lib/shared/ResetControl.svelte';
 
-  import {
-    touchSquare as matchTouchSquare,
-    touchPromotionOption as matchTouchPromotionOption,
-    touchPieceInHand as matchTouchPieceInHand,
-    gameOver
-  } from '#lib/shogi/logic/match';
-
-  import PieceImage from '#lib/shogi/PieceImage.svelte';
-  import SquareControl from '#lib/shogi/SquareControl.svelte';
-  import PromotionSelect from '#lib/shogi/PromotionSelect.svelte';
-  import PieceInHandControl from '#lib/shogi/PieceInHandControl.svelte';
   import buildMatchAttributes from '#lib/shogi/logic/buildMatchAttributes';
+  import {
+    gameOver,
+    touchPieceInHand as matchTouchPieceInHand,
+    touchPromotionOption as matchTouchPromotionOption,
+    touchSquare as matchTouchSquare
+  } from '#lib/shogi/logic/match';
   import piecesWithContext from '#lib/shogi/logic/piecesWithContext';
 
-  export let playerNumber = undefined;
-  export let aiPlayerNumber = undefined;
-  export let matchState = undefined;
+  import MatchBar from '#lib/shared/MatchBar.svelte';
+  import Notification from '#lib/shared/Notification.svelte';
+  import PieceImage from '#lib/shogi/PieceImage.svelte';
+  import PieceInHandControl from '#lib/shogi/PieceInHandControl.svelte';
+  import PromotionSelect from '#lib/shogi/PromotionSelect.svelte';
+  import ResetControl from '#lib/shared/ResetControl.svelte';
+  import SquareControl from '#lib/shogi/SquareControl.svelte';
+
+  export let matchState: Match = getInitialMatchState();
+  export let playerNumber: number = getPlayerNumber(matchState);
+  export let aiPlayerNumber: number = getAiPlayerNumber(matchState);
 
   $: matchState;
   $: notification = matchState.notification;
   $: promotion = matchState.promotion;
-  $: pieces = piecesWithContext(matchState.gameState);
+  $: pieces = piecesWithContext(matchState.gameState, playerNumber);
 
   // state
-  function saveState(state) {
+  function saveState(state: Match): boolean {
     matchState = state;
     if (browser) {
       let data = JSON.stringify(state);
       window.localStorage.setItem('shogi', data);
     }
+    return true;
   };
 
-  function getState() {
+  function getState(): Match | null {
     if (browser) {
       let data = window.localStorage.getItem('shogi');
-      return JSON.parse(data);
+      if (data !== null) {
+        return JSON.parse(data);
+      } else {
+        return null;
+      }
     } else {
       return null;
     }
   }
 
-  // setup functions
-
-  function setPlayers(state) {
-    state.players.forEach((p) => {
-      if ( p.name === "Player") {
-        playerNumber = p.playerNumber;
-      };
-      if ( p.name === "Computer") {
-        aiPlayerNumber = p.playerNumber;
-      };
-    });
-  };
-
-  function setState(state) {
-    setPlayers(state);
-    saveState(state);
-  };
-
-  function setDefaultState() {
-    let state = buildMatchAttributes();
-    setState(state);
-    if (aiPlayerNumber === 1) {
-      setTimeout(aiTurn, 2000);
+  // getters
+  function getPlayerNumber(state: Match): number {
+    let player = state.players.find((p: Player) => { return p.name === "Player" });
+    if (player !== undefined) {
+      return player.playerNumber;
+    } else {
+      return 1;
     }
   };
 
-  function setInitialMatchState() {
+  function getAiPlayerNumber(state: Match): number {
+    let player = state.players.find((p: Player) => { return p.name === "Computer" });
+    if (player !== undefined) {
+      return player.playerNumber;
+    } else {
+      return 2;
+    }
+  };
+
+  function getInitialMatchState(): Match {
     let state = getState();
 
     if (state !== null) {
-      setState(state);
+      return state;
     } else {
-      setDefaultState();
+      return buildMatchAttributes();
     }
   };
 
-  // setup
-  setInitialMatchState();
+  // initializers
+  function initializeAiTurn(): boolean {
+    if (aiPlayerNumber === 1) {
+      setTimeout(aiTurn, 2000);
+    }
+    return true;
+  };
+
+  initializeAiTurn();
 
   // ai action functions
-  function aiMove(move) {
-    if (move.kind === 'drop') {
+  function aiMove(move: Move): boolean {
+    // TODO: pieceId can be null for moves. Consider changing making drop type it's own definition
+    // TODO: fromId can be null for drops. Consider changing making drop type it's own definition
+    if (move.kind === 'drop' && move.pieceId !== null) {
       matchTouchPieceInHand(matchState, aiPlayerNumber, move.pieceId);
-    } else {
+    } else if (move.kind === 'move' && move.fromId !== null) {
       matchTouchSquare(matchState, aiPlayerNumber, move.fromId);
     }
 
@@ -104,56 +115,71 @@
     }
 
     saveState(matchState);
+    return true;
   };
 
-  function aiTurn() {
+  function aiTurn(): boolean {
     let aiService = new AiService(PUBLIC_AI_SERVICE_URL);
     let game = 'shogi';
-    aiService.postMove(game, matchState.gameState, (move) => {
+    aiService.postMove(game, matchState.gameState, (move: Move): boolean => {
       if (exists(move)) {
         let func = () => aiMove(move);
         setTimeout(func, 1500);
+        return true;
       } else {
-        console.log('move does not exist');
+        return false;
       }
-    }, (_) => {
-      // alert("Something went wrong. Please try again later.");
+    }, (_: any): boolean => {
+      if (browser) {
+        alert("Something went wrong. Please try again later.");
+      }
+      return true;
     });
+    return true;
   };
 
   // user action functions
-  function touchSquare(squareId) {
+  function touchSquare(squareId: string): boolean {
     matchTouchSquare(matchState, playerNumber, squareId);
 
     saveState(matchState);
 
-    let lastActionKind = exists(matchState.lastAction) && matchState.lastAction.kind
+    let lastActionKind = matchState.lastAction !== null && matchState.lastAction.kind
 
     if ((lastActionKind === 'move' || lastActionKind === 'drop') && !gameOver(matchState)) {
       aiTurn();
     }
+
+    return true;
   };
 
-  function touchPromotionOption(option) {
+  function touchPromotionOption(option: boolean): boolean {
     matchTouchPromotionOption(matchState, playerNumber, option);
 
     saveState(matchState);
 
-    let lastActionKind = exists(matchState.lastAction) && matchState.lastAction.kind
+    let lastActionKind = matchState.lastAction !== null && matchState.lastAction.kind
 
     if (lastActionKind === 'move' && !gameOver(matchState)) {
       aiTurn();
     }
+
+    return true;
   };
 
-  function touchPieceInHand(pieceId) {
+  function touchPieceInHand(pieceId: number): boolean {
     matchTouchPieceInHand(matchState, playerNumber, pieceId);
 
-    saveState(matchState);
+    return saveState(matchState);
   };
 
-  function touchReset() {
-    setDefaultState();
+  function touchReset(): boolean {
+    let state = buildMatchAttributes();
+    playerNumber = getPlayerNumber(state);
+    aiPlayerNumber = getAiPlayerNumber(state);
+    saveState(state);
+    initializeAiTurn();
+    return true;
   };
 </script>
 
@@ -207,3 +233,4 @@
     }
   }
 </style>
+

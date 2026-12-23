@@ -1,29 +1,28 @@
-import type Move from '#lib/backgammon/interfaces/Move';
 import type Match from '#lib/backgammon/interfaces/Match';
+import type Move from '#lib/backgammon/interfaces/Move';
 
 import {
-  winner as gameStateWinner,
-  selectedPoint,
-  roll,
-  move,
-  useDie,
-  select,
+  clearDice,
   deselect,
+  move,
   passTurn,
+  roll,
+  select,
+  selectedPoint,
   stepPhase,
-  clearDice
+  useDie,
+  winner as gameStateWinner
 } from '#lib/backgammon/logic/gameState';
+
+import { getPassResult } from '#lib/backgammon/logic/passResult';
+
+import { getRollResult } from '#lib/backgammon/logic/rollResult';
+
 import {
-  getRollResult,
-} from '#lib/backgammon/logic/rollResult';
-import {
-  getPassResult,
-} from '#lib/backgammon/logic/passResult';
-import {
-  getMoveResult,
-  dieNumber,
   completeMoveList,
   details,
+  dieNumber,
+  getMoveResult,
   winnerMessage
 } from '#lib/backgammon/logic/moveResult';
 
@@ -169,3 +168,4 @@ export const clearLastAction = function(match: Match): boolean {
   match.lastAction = null;
   return true;
 };
+

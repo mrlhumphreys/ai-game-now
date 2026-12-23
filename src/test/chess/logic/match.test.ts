@@ -10,6 +10,8 @@ import winnerMatch from '../fixtures/winnerMatch';
 import inCheckmateMatch from '../fixtures/inCheckmateMatch';
 import inStalemateMatch from '../fixtures/inStalemateMatch';
 
+import type Square from '#lib/chess/interfaces/Square';
+
 import {
   winner,
   gameOver,
@@ -70,7 +72,7 @@ describe('touchSquare', () => {
       let touchedSquareId = 'e4';
       touchSquare(match, playerNumber, touchedSquareId);
 
-      let square = match.gameState.squares.find((s) => {
+      let square = match.gameState.squares.find((s: Square) => {
         return s.id === touchedSquareId;
       });
 
@@ -87,7 +89,7 @@ describe('touchSquare', () => {
       let touchedSquareId = 'e4';
       touchSquare(match, playerNumber, touchedSquareId);
 
-      let fromSquare = match.gameState.squares.find((s) => {
+      let fromSquare = match.gameState.squares.find((s: Square) => {
         return s.id === 'e2';
       });
 
@@ -97,7 +99,7 @@ describe('touchSquare', () => {
         expect(fromSquare).not.toBe(undefined);
       }
 
-      let toSquare = match.gameState.squares.find((s) => {
+      let toSquare = match.gameState.squares.find((s: Square) => {
         return s.id === touchedSquareId;
       });
 
@@ -141,7 +143,7 @@ describe('touchSquare', () => {
       let touchedSquareId = 'h8';
       touchSquare(match, playerNumber, touchedSquareId);
 
-      let toSquare = match.gameState.squares.find((s) => {
+      let toSquare = match.gameState.squares.find((s: Square) => {
         return s.id === touchedSquareId;
       });
 
@@ -158,7 +160,7 @@ describe('touchSquare', () => {
       let touchedSquareId = 'h8';
       touchSquare(match, playerNumber, touchedSquareId);
 
-      let fromSquare = match.gameState.squares.find((s) => {
+      let fromSquare = match.gameState.squares.find((s: Square) => {
         return s.id === 'h7';
       });
 
@@ -168,7 +170,7 @@ describe('touchSquare', () => {
         expect(fromSquare).not.toBe(undefined);
       }
 
-      let toSquare = match.gameState.squares.find((s) => {
+      let toSquare = match.gameState.squares.find((s: Square) => {
         return s.id === touchedSquareId;
       });
 
@@ -196,7 +198,7 @@ describe('touchSquare', () => {
       let touchedSquareId = 'e2';
       touchSquare(match, playerNumber, touchedSquareId);
 
-      let fromSquare = match.gameState.squares.find((s) => {
+      let fromSquare = match.gameState.squares.find((s: Square) => {
         return s.id === touchedSquareId;
       });
 
@@ -215,7 +217,7 @@ describe('touchSquare', () => {
       let touchedSquareId = 'd3';
       touchSquare(match, playerNumber, touchedSquareId);
 
-      let square = match.gameState.squares.find((s) => {
+      let square = match.gameState.squares.find((s: Square) => {
         return s.id === 'e2';
       });
 
@@ -243,7 +245,7 @@ describe('touchSquare', () => {
       let touchedSquareId = 'e2';
       touchSquare(match, playerNumber, touchedSquareId);
 
-      let square = match.gameState.squares.find((s) => {
+      let square = match.gameState.squares.find((s: Square) => {
         return s.id === 'e1';
       });
 
@@ -284,7 +286,7 @@ describe('touchPromotionPiece', () => {
       let pieceType = 'queen';
       touchPromotionPiece(match, playerNumber, pieceType);
 
-      let square = match.gameState.squares.find((s) => {
+      let square = match.gameState.squares.find((s: Square) => {
         return s.id === 'h8';
       });
 

@@ -1,5 +1,5 @@
-import type Square from '$lib/shogi/interfaces/Square';
-import type Hand from '$lib/shogi/interfaces/Hand';
+import type Hand from '#lib/shogi/interfaces/Hand';
+import type Square from '#lib/shogi/interfaces/Square';
 
 interface GameState {
   currentPlayerNumber: number;
@@ -8,3 +8,4 @@ interface GameState {
 }
 
 export type { GameState as default };
+

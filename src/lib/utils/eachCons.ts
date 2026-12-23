@@ -7,3 +7,4 @@ const eachCons = function(a: Array<any>, n: number): Array<Array<any>> {
 };
 
 export default eachCons;
+

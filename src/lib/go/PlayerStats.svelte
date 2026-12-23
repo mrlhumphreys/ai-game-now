@@ -1,8 +1,10 @@
-<script>
+<script lang="ts">
+  import type PlayerStat from '#lib/go/interfaces/PlayerStat';
+
   import exists from '#lib/utils/exists';
 
-  function getPlayerPrisonerCount(playerStats, playerNumber) {
-    var ps = playerStats.find(function(p) { return p.playerNumber === playerNumber; });
+  function getPlayerPrisonerCount(playerStats: Array<PlayerStat>, playerNumber: number): string {
+    var ps = playerStats.find(function(p: PlayerStat) { return p.playerNumber === playerNumber; });
     if (ps !== undefined) {
       return `${ps.prisonerCount} stones captured`;
     } else {
@@ -10,15 +12,15 @@
     }
   }
 
-  function getDisplayPassed(playerStats) {
-    return playerStats.find(function(ps) { return ps.passed; }) !== undefined;
+  function getDisplayPassed(playerStats: Array<PlayerStat>): boolean {
+    return playerStats.find(function(ps: PlayerStat) { return ps.passed; }) !== undefined;
   }
 
-  function getDisplayScore(playerOneScore, playerTwoScore) {
+  function getDisplayScore(playerOneScore: number, playerTwoScore: number): boolean {
     return exists(playerOneScore) && exists(playerTwoScore);
   }
 
-  function getPlayerScoreDisplay(playerScore) {
+  function getPlayerScoreDisplay(playerScore: number): string {
     if (exists(playerScore)) {
       return `${playerScore} points`;
     } else {
@@ -26,8 +28,8 @@
     }
   }
 
-  function getPlayerPassedDisplay(playerStats, playerNumber) {
-    var ps = playerStats.find(function(p) { return p.playerNumber === playerNumber; });
+  function getPlayerPassedDisplay(playerStats: Array<PlayerStat>, playerNumber: number): string {
+    var ps = playerStats.find(function(p: PlayerStat) { return p.playerNumber === playerNumber; });
 
     if (ps !== undefined && ps.passed) {
       return 'Passed';
@@ -96,3 +98,4 @@
     }
   }
 </style>
+

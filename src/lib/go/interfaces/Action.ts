@@ -8,3 +8,4 @@ interface Action {
 }
 
 export type { Action as default };
+

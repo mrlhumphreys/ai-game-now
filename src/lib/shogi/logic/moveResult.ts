@@ -1,39 +1,42 @@
+import type Match from '#lib/shogi/interfaces/Match';
 import type Piece from '#lib/shogi/interfaces/Piece';
 import type Square from '#lib/shogi/interfaces/Square';
-import type Match from '#lib/shogi/interfaces/Match';
 
 import deepClone from '#lib/utils/deepClone';
+
+import {
+  drop,
+  findSquare,
+  inCheck,
+  inCheckmate,
+  move,
+  pieceMovedToPromotionZone,
+  pieceMovedToCompulsoryPromotionZone,
+  playersTurn as gameStatePlayersTurn,
+  selectedPieceInHand as gameStateSelectedPieceInHand,
+  selectedSquare as gameStateSelectedSquare
+} from '#lib/shogi/logic/gameState';
+
+import { winner } from '#lib/shogi/logic/match';
+
 import {
   canMove,
   canMoveFrom,
-  promotable,
-  hasLegalMovesFromY
+  hasLegalMovesFromY,
+  promotable
 } from '#lib/shogi/logic/piece';
+
 import {
   occupied,
-  unoccupied,
-  occupiedByPlayer
+  occupiedByPlayer,
+  unoccupied
 } from '#lib/shogi/logic/square';
+
 import {
-  whereX,
   occupiedByPlayer as squareSetOccupiedByPlayer,
-  occupiedByPieceType
+  occupiedByPieceType,
+  whereX
 } from '#lib/shogi/logic/squareSet';
-import {
-  findSquare,
-  selectedSquare as gameStateSelectedSquare,
-  selectedPieceInHand as gameStateSelectedPieceInHand,
-  pieceMovedToPromotionZone,
-  pieceMovedToCompulsoryPromotionZone,
-  move,
-  drop,
-  inCheck,
-  inCheckmate,
-  playersTurn as gameStatePlayersTurn
-} from '#lib/shogi/logic/gameState';
-import {
-  winner,
-} from '#lib/shogi/logic/match';
 
 interface Result {
   name: string;
@@ -250,3 +253,4 @@ export const winnerMessage = function(match: Match): string {
     return '';
   }
 };
+

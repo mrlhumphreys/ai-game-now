@@ -6,6 +6,8 @@ import selectedMatch from '../fixtures/selectedMatch';
 import putsKingInCheckMatch from '../fixtures/putsKingInCheckMatch';
 import lastActionMatch from '../fixtures/lastActionMatch';
 
+import type Square from '#lib/xiangqi/interfaces/Square';
+
 import {
   winner,
   touchSquare,
@@ -34,7 +36,7 @@ describe('touchSquare', () => {
       let touchedSquareId = '38';
       touchSquare(match, playerNumber, touchedSquareId);
 
-      let square = match.gameState.squares.find((s) => {
+      let square = match.gameState.squares.find((s: Square) => {
         return s.id === touchedSquareId;
       });
 
@@ -51,7 +53,7 @@ describe('touchSquare', () => {
       let touchedSquareId = '38';
       touchSquare(match, playerNumber, touchedSquareId);
 
-      let fromSquare = match.gameState.squares.find((s) => {
+      let fromSquare = match.gameState.squares.find((s: Square) => {
         return s.id === '28';
       });
 
@@ -61,7 +63,7 @@ describe('touchSquare', () => {
         expect(fromSquare).not.toBe(undefined);
       }
 
-      let toSquare = match.gameState.squares.find((s) => {
+      let toSquare = match.gameState.squares.find((s: Square) => {
         return s.id === touchedSquareId;
       });
 
@@ -104,7 +106,7 @@ describe('touchSquare', () => {
       let touchedSquareId = '57';
       touchSquare(match, playerNumber, touchedSquareId);
 
-      let fromSquare = match.gameState.squares.find((s) => {
+      let fromSquare = match.gameState.squares.find((s: Square) => {
         return s.id === touchedSquareId;
       });
 
@@ -132,7 +134,7 @@ describe('touchSquare', () => {
       let touchedSquareId = '19';
       touchSquare(match, playerNumber, touchedSquareId);
 
-      let fromSquare = match.gameState.squares.find((s) => {
+      let fromSquare = match.gameState.squares.find((s: Square) => {
         return s.id === '28';
       });
 
@@ -160,7 +162,7 @@ describe('touchSquare', () => {
       let touchedSquareId = '59';
       touchSquare(match, playerNumber, touchedSquareId);
 
-      let fromSquare = match.gameState.squares.find((s) => {
+      let fromSquare = match.gameState.squares.find((s: Square) => {
         return s.id === '510';
       });
 

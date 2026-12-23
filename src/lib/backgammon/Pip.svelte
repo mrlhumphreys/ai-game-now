@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   export let vertical;
   export let horizontal;
   export let colour;
@@ -6,7 +6,7 @@
   let cx = calculatePipPosition(horizontal);
   let cy = calculatePipPosition(vertical);
 
-  function calculatePipPosition(position) {
+  function calculatePipPosition(position: string): number {
     switch (position) {
       case 'left':
         return 30;

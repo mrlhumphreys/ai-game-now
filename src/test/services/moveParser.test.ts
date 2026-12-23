@@ -1,9 +1,10 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import moveParser from '#lib/services/moveParser';
 import backgammonMoveParser from '#lib/services/backgammonMoveParser';
 import checkersMoveParser from '#lib/services/checkersMoveParser';
 import chessMoveParser from '#lib/services/chessMoveParser';
 import goMoveParser from '#lib/services/goMoveParser';
+import internationalDraughtsMoveParser from '#lib/services/internationalDraughtsMoveParser';
 import shogiMoveParser from '#lib/services/shogiMoveParser';
 import xiangqiMoveParser from '#lib/services/xiangqiMoveParser';
 
@@ -34,6 +35,14 @@ describe('specifying go', () => {
     expect(parser).toEqual(goMoveParser);
   });
 });
+
+describe('specifying international_draughts', () => {
+  it('returns the international draughts move parser', () => {
+    let parser = moveParser('international_draughts');
+    expect(parser).toEqual(internationalDraughtsMoveParser);
+  });
+});
+
 
 describe('specifying shogi', () => {
   it('returns the shogi move parser', () => {

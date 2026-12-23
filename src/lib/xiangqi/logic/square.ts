@@ -1,5 +1,5 @@
-import type Point from '#lib/xiangqi/interfaces/Point';
 import type Piece from '#lib/xiangqi/interfaces/Piece';
+import type Point from '#lib/xiangqi/interfaces/Point';
 import type Square from '#lib/xiangqi/interfaces/Square';
 
 import {
@@ -64,3 +64,4 @@ export const deselect = function(square: Square): boolean {
     return false;
   }
 };
+

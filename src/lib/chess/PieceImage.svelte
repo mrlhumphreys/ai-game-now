@@ -1,16 +1,18 @@
-<script>
+<script lang="ts">
+  import calculateBackgroundColour from '#lib/utils/calculateBackgroundColour';
   import calculatePositionClass from '#lib/utils/calculatePositionClass';
   import calculateStrokeColour from '#lib/utils/calculateStrokeColour';
-  import calculateBackgroundColour from '#lib/utils/calculateBackgroundColour';
+
+  export let piece;
   export let square;
   export let pov;
 
-  let colour = calculateStrokeColour(square.piece.playerNumber);
+  let colour = calculateStrokeColour(piece.playerNumber);
 
   $: positionClass = calculatePositionClass(square, pov);
-  $: background = calculateBackgroundColour(square.piece.playerNumber, square.piece.selected);
+  $: background = calculateBackgroundColour(piece.playerNumber, piece.selected);
 
-  function kingPointsString() {
+  function kingPointsString(): string {
     return [
       '25,80',
       '30,60',
@@ -33,7 +35,7 @@
     ].join(' ');
   }
 
-  function queenPointsString() {
+  function queenPointsString(): string {
     return [
       '30,80',
       '20,30',
@@ -54,7 +56,7 @@
     ].join(' ');
   }
 
-  function bishopPointsString() {
+  function bishopPointsString(): string {
     return [
       '30,80',
       '25,70',
@@ -78,7 +80,7 @@
     ].join(' ');
   }
 
-  function knightPointsString() {
+  function knightPointsString(): string {
     return [
       '25,80',
       '30,60',
@@ -96,7 +98,7 @@
     ].join(' ');
   }
 
-  function rookPointsString() {
+  function rookPointsString(): string {
     return [
       '30,80',
       '30,40',
@@ -117,7 +119,7 @@
     ].join(' ');
   }
 
-  function pawnPointsString() {
+  function pawnPointsString(): string {
     return [
       '30,70',
       '35,60',
@@ -169,3 +171,4 @@
     z-index: 1;
   }
 </style>
+

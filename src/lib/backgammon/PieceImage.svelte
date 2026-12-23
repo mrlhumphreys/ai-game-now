@@ -1,13 +1,13 @@
-<script>
-  import calculateStrokeColour from '#lib/utils/calculateStrokeColour';
+<script lang="ts">
   import calculateBackgroundColour from '#lib/utils/calculateBackgroundColour';
   import calculatePieceClassName from '#lib/backgammon/logic/calculatePieceClassName';
+  import calculateStrokeColour from '#lib/utils/calculateStrokeColour';
 
   export let pointNumber;
+  export let pov;
   export let pieceIndex;
   export let playerNumber;
   export let selected;
-  export let pov;
 
   let colour = calculateStrokeColour(playerNumber);
   $: background = calculateBackgroundColour(playerNumber, selected);

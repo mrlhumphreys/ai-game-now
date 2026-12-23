@@ -1,5 +1,5 @@
-import type Point from '$lib/backgammon/interfaces/Point';
-import type Piece from '$lib/backgammon/interfaces/Piece';
+import type Point from '#lib/backgammon/interfaces/Point';
+import type Piece from '#lib/backgammon/interfaces/Piece';
 
 export const blocked = function(point: Point): boolean {
   return point.pieces.length >= 2;
@@ -85,3 +85,4 @@ export const push = function(point: Point, piece: Piece): boolean {
   point.pieces.push(piece);
   return true;
 };
+

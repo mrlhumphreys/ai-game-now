@@ -4,3 +4,4 @@ interface CurrentMove {
 }
 
 export type { CurrentMove as default };
+

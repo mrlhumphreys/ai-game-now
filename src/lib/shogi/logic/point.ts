@@ -6,3 +6,4 @@ export const add = function(a: Point, b: Point): Point {
     y: a.y + b.y
   };
 };
+

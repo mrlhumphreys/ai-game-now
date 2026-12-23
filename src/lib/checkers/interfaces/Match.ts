@@ -1,6 +1,6 @@
-import type GameState from '$lib/checkers/interfaces/GameState';
-import type Player from '$lib/checkers/interfaces/Player';
-import type Action from '$lib/checkers/interfaces/Action';
+import type Action from '#lib/checkers/interfaces/Action';
+import type GameState from '#lib/checkers/interfaces/GameState';
+import type Player from '#lib/checkers/interfaces/Player';
 
 interface Match {
   id: number;
@@ -14,3 +14,4 @@ interface Match {
 }
 
 export type { Match as default };
+

@@ -1,26 +1,28 @@
-import type Square from '#lib/xiangqi/interfaces/Square';
 import type Match from '#lib/xiangqi/interfaces/Match';
+import type Square from '#lib/xiangqi/interfaces/Square';
 
 import deepClone from '#lib/utils/deepClone';
-import {
-  canMove,
-  canMoveFrom,
-} from '#lib/xiangqi/logic/piece';
-import {
-  occupied,
-  unoccupied,
-  occupiedByPlayer
-} from '#lib/xiangqi/logic/square';
+
 import {
   findSquare,
-  selectedSquare as gameStateSelectedSquare,
-  move,
   inCheck,
-  playersTurn as gameStatePlayersTurn
+  move,
+  playersTurn as gameStatePlayersTurn,
+  selectedSquare as gameStateSelectedSquare
 } from '#lib/xiangqi/logic/gameState';
+
+import { winner } from '#lib/xiangqi/logic/match';
+
 import {
-  winner,
-} from '#lib/xiangqi/logic/match';
+  canMove,
+  canMoveFrom
+} from '#lib/xiangqi/logic/piece';
+
+import {
+  occupied,
+  occupiedByPlayer,
+  unoccupied
+} from '#lib/xiangqi/logic/square';
 
 interface Result {
   name: string;
@@ -41,7 +43,7 @@ export const getMoveResult = function(match: Match, playerNumber: number, touche
   } else {
     return unselectedResult(match, playerNumber, touchedSquareId);
   }
-}
+};
 
 export const selectedResult = function(match: Match, playerNumber: number, touchedSquareId: string): Result {
   if (putsKingInCheck(match, playerNumber, touchedSquareId)) {
@@ -51,7 +53,7 @@ export const selectedResult = function(match: Match, playerNumber: number, touch
   } else {
     return { name: 'MoveValid', message: '' };
   }
-}
+};
 
 export const unselectedResult = function(match: Match, playerNumber: number, touchedSquareId: string): Result {
   if (!touchedSquareExists(match, touchedSquareId)) {
@@ -65,7 +67,7 @@ export const unselectedResult = function(match: Match, playerNumber: number, tou
   } else {
     return { name: 'MovePossible', message: '' };
   }
-}
+};
 
 export const gameOver = function(match: Match): boolean {
   return (winner(match) !== null);
@@ -164,3 +166,4 @@ export const winnerMessage = function(match: Match): string {
     return '';
   }
 };
+

@@ -1,128 +1,155 @@
-<script>
+<script lang="ts">
   import { browser } from '$app/env';
   import { PUBLIC_AI_SERVICE_URL } from '$app/env/public';
 
-  import exists from '#lib/utils/exists';
+  import type Match from '#lib/checkers/interfaces/Match';
+  import type Player from '#lib/checkers/interfaces/Player';
+
   import AiService from '#lib/services/AiService';
+  import exists from '#lib/utils/exists';
+  import buildMatchAttributes from '#lib/checkers/logic/buildMatchAttributes';
+  import { 
+    touchSquare as matchTouchSquare, 
+    winner 
+  } from '#lib/checkers/logic/match';
+  import piecesWithContext from '#lib/checkers/logic/piecesWithContext';
+
   import MatchBar from '#lib/shared/MatchBar.svelte';
   import Notification from '#lib/shared/Notification.svelte';
-  import ResetControl from '#lib/shared/ResetControl.svelte';
-
-  import { touchSquare as matchTouchSquare, winner } from '#lib/checkers/logic/match';
-
   import PieceImage from '#lib/checkers/PieceImage.svelte';
+  import ResetControl from '#lib/shared/ResetControl.svelte';
   import SquareControl from '#lib/checkers/SquareControl.svelte';
-  import buildMatchAttributes from '#lib/checkers/logic/buildMatchAttributes';
 
-  export let playerNumber = undefined;
-  export let aiPlayerNumber = undefined;
-  export let matchState = undefined;
+  export let matchState: Match = getInitialMatchState();
+  export let playerNumber: number = getPlayerNumber(matchState);
+  export let aiPlayerNumber: number = getAiPlayerNumber(matchState);
 
   $: matchState;
   $: notification = matchState.notification;
-  $: squaresWithPieces = matchState.gameState.squares.filter((square) => square.piece != null).sort((a, b) => a.piece.id - b.piece.id);
+  $: pieces = piecesWithContext(matchState.gameState);
 
   // state
-  function saveState(state) {
+  function saveState(state: Match): boolean {
     matchState = state;
     if (browser) {
       let data = JSON.stringify(state);
       window.localStorage.setItem("checkers", data);
+      return true;
+    } else {
+      return false;
     }
   };
 
-  function getState() {
+  function getState(): Match | null {
     if (browser) {
       let data = window.localStorage.getItem('checkers');
-      return JSON.parse(data);
+      if (data !== null) {
+        return JSON.parse(data);
+      } else {
+        return null;
+      }
     } else {
-      return null
+      return null;
     }
   };
 
-  // setup functions
-  function setPlayers(state) {
-    state.players.forEach((p) => {
-      if ( p.name === "Player") {
-        playerNumber = p.playerNumber;
-      };
-      if ( p.name === "Computer") {
-        aiPlayerNumber = p.playerNumber;
-      };
-    });
-  };
-
-  function setState(state) {
-    setPlayers(state);
-    saveState(state);
-  };
-
-  function setDefaultState() {
-    let state = buildMatchAttributes();
-    setState(state);
-    if (aiPlayerNumber === 1) {
-      setTimeout(aiTurn, 2000);
+  // getters
+  function getPlayerNumber(state: Match): number {
+    let player = state.players.find((p: Player) => { return p.name === "Player" });
+    if (player !== undefined) {
+      return player.playerNumber;
+    } else {
+      return 1;
     }
   };
 
-  function setInitialMatchState() {
+  function getAiPlayerNumber(state: Match): number {
+    let player = state.players.find((p: Player) => { return p.name === "Computer" });
+    if (player !== undefined) {
+      return player.playerNumber;
+    } else {
+      return 2;
+    }
+  };
+
+  function getInitialMatchState(): Match {
     let state = getState();
 
     if (state !== null) {
-      setState(state);
+      return state;
     } else {
-      setDefaultState();
+      return buildMatchAttributes();
     }
   };
 
-  // setup
-  setInitialMatchState();
+  // initializers
+  function initializeAiTurn(): boolean {
+    if (aiPlayerNumber === 1) {
+      setTimeout(aiTurn, 2000);
+    }
+    return true;
+  };
+
+  initializeAiTurn();
 
   // ai action functions
-  function aiMove(move) {
-    move.forEach((leg) => {
+  function aiMove(move: Array<number>): boolean {
+    move.forEach((leg: number) => {
       matchTouchSquare(matchState, aiPlayerNumber, leg);
       saveState(matchState);
     });
+    return true;
   };
 
-  function aiTurn() {
+  function aiTurn(): boolean {
     let aiService = new AiService(PUBLIC_AI_SERVICE_URL);
     let game = 'checkers';
-    aiService.postMove(game, matchState.gameState, (move) => {
+    aiService.postMove(game, matchState.gameState, (move: Array<number>): boolean => {
       if (exists(move)) {
         let func = () => aiMove(move);
         setTimeout(func, 1500); // delay so that it doesn't move straight after player moves
+        return true;
+      } else {
+        return false;
       }
-    }, (_) => {
+    }, (_: any): boolean => {
       if (browser) {
         alert("Something went wrong. Please try again later.");
       }
+      return true;
     });
+    return true;
   };
 
   // user action functions
-  function touchSquare(squareId) {
+  function touchSquare(squareId: number): boolean {
     matchTouchSquare(matchState, playerNumber, squareId);
     saveState(matchState);
 
-    let lastActionKind = exists(matchState.lastAction) && matchState.lastAction.kind
+    let lastActionKind = matchState.lastAction !== null && matchState.lastAction.kind
     let winnerPlayerNumber = winner(matchState);
 
     if (lastActionKind === 'move' && !exists(winnerPlayerNumber)) {
       aiTurn();
     }
+
+    return true;
   };
 
-  function touchReset() {
-    setDefaultState();
+  function touchReset(): boolean {
+    let state = buildMatchAttributes();
+    playerNumber = getPlayerNumber(state);
+    aiPlayerNumber = getAiPlayerNumber(state);
+    saveState(state);
+    initializeAiTurn();
+    return true;
   };
 </script>
 
 <div class="match checkers_match">
   <div class="checkers_board">
-    {#each squaresWithPieces as square (square.piece.id)}
-      <PieceImage square={square} pov={playerNumber} />
+    {#each pieces as piece (piece.id)}
+      <PieceImage piece={piece.piece} square={piece.square} pov={playerNumber} />
     {/each}
     {#each matchState.gameState.squares as square (square.id)}
       <SquareControl square={square} touchSquare={touchSquare} pov={playerNumber} />

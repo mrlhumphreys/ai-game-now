@@ -1,4 +1,4 @@
-import type Move from '$lib/backgammon/interfaces/Move';
+import type Move from '#lib/backgammon/interfaces/Move';
 
 interface ActionData {
   moveList: Array<Move>;
@@ -10,3 +10,4 @@ interface Action {
 }
 
 export type { Action as default };
+

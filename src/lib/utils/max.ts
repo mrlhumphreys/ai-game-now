@@ -8,3 +8,4 @@ const max = function(array: Array<number>): number | undefined {
 };
 
 export default max;
+

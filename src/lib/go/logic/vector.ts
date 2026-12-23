@@ -1,4 +1,4 @@
-import type Point from '$lib/go/interfaces/Point';
+import type Point from '#lib/go/interfaces/Point';
 
 export const magnitude = function(origin: Point, destination: Point): number | null {
   if (dx(origin, destination) === 0) {
@@ -12,7 +12,7 @@ export const magnitude = function(origin: Point, destination: Point): number | n
 
 export const orthogonal = function(origin: Point, destination: Point): boolean {
   return (dx(origin, destination) === 0 || dy(origin, destination) === 0);
-}
+};
 
 export const dx = function(origin: Point, destination: Point): number {
   return destination.x - origin.x;

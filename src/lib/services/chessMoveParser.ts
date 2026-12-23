@@ -1,5 +1,7 @@
 import type GameState from '#lib/chess/interfaces/GameState';
+import type Move from '#lib/chess/interfaces/Move';
 import type Square from '#lib/chess/interfaces/Square';
+
 import exists from '#lib/utils/exists';
 
 function hasKey<O extends object>(obj: O, key: PropertyKey): key is keyof O {
@@ -67,7 +69,7 @@ const extractComponents = function(move: string): MoveComponents | null {
   }
 };
 
-const chessMoveParser = function(move: string, state: GameState) {
+const chessMoveParser = function(move: string, state: GameState): Move | null {
   // castling
   // 0-0 - King side
   // 0-0-0 - Queen side
@@ -258,21 +260,25 @@ const chessMoveParser = function(move: string, state: GameState) {
       }
     }
     // fromX and fromY should be set
-    let fromId = `${X_TO_FILE[fromX]}${Y_TO_RANK[fromY]}`;
-    let toId = `${components.toFile}${components.toRank}`;
-    let promotionPieceType;
+    if (fromX !== null && fromY !== null) {
+      let fromId = `${X_TO_FILE[fromX]}${Y_TO_RANK[fromY]}`;
+      let toId = `${components.toFile}${components.toRank}`;
+      let promotionPieceType;
 
-    if (components.promotionPiece !== undefined && hasKey(PIECE_TYPES, components.promotionPiece)) {
-      promotionPieceType = PIECE_TYPES[components.promotionPiece];
+      if (components.promotionPiece !== undefined && hasKey(PIECE_TYPES, components.promotionPiece)) {
+        promotionPieceType = PIECE_TYPES[components.promotionPiece];
+      } else {
+        promotionPieceType = null;
+      }
+
+      return {
+        fromId: fromId,
+        toId: toId ,
+        promotionPieceType: promotionPieceType
+      };
     } else {
-      promotionPieceType = null;
+      return null;
     }
-
-    return {
-      fromId: fromId,
-      toId: toId ,
-      promotionPieceType: promotionPieceType
-    };
   } else {
     // no components
     return null;

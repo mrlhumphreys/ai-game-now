@@ -1,5 +1,6 @@
 import type GameState from '#lib/shogi/interfaces/GameState';
-import type Square from '#lib/shogi/interfaces/Square';
+import type Move from '#lib/shogi/interfaces/Move';
+import type Piece from '#lib/shogi/interfaces/Piece';
 import type Point from '#lib/shogi/interfaces/Point';
 
 import exists from '#lib/utils/exists';
@@ -68,15 +69,6 @@ interface MoveComponents {
   toFile: string | undefined;
   toRank: string | undefined;
   promotion: string | undefined;
-}
-
-interface Move {
-  kind: string,
-  fromId: string | null,
-  pieceId: number | null,
-  toId: string,
-  promotionPossible: boolean
-  promotionAccepted: boolean
 }
 
 const extractComponents = function(move: string): MoveComponents | null {
@@ -491,7 +483,7 @@ const shogiMoveParser = function(move: string, state: GameState): Move | null {
       let piece = undefined;
 
       if (hand !== undefined) {
-        piece = hand.pieces.find((p) => {
+        piece = hand.pieces.find((p: Piece) => {
           return p.type === movingPiece;
         });
       }
@@ -509,3 +501,4 @@ const shogiMoveParser = function(move: string, state: GameState): Move | null {
 };
 
 export default shogiMoveParser
+

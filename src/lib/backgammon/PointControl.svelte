@@ -1,10 +1,10 @@
-<script>
+<script lang="ts">
   export let number;
   export let touchPoint;
 
   $: boardPosition = calculateBoardPosition(number);
 
-  function calculateBoardPosition(number) {
+  function calculateBoardPosition(number: number): string {
     if (number > 12) {
       return 'top';
     } else {

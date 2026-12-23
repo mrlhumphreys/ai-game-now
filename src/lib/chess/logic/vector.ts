@@ -1,4 +1,4 @@
-import type Point from '$lib/chess/interfaces/Point';
+import type Point from '#lib/chess/interfaces/Point';
 
 export const distance = function(from: Point, to: Point): number {
   return Math.max(Math.abs(dx(from, to)), Math.abs(dy(from, to)));  

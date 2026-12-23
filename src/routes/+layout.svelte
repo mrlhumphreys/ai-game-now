@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import { resolve } from '$app/paths';
 </script>
 
@@ -10,10 +10,11 @@
 <slot></slot>
 <div id="bottombar" >
   <footer>
-    <a href="{resolve('checkers')}">Checkers</a>
     <a href="{resolve('backgammon')}">Backgammon</a>
+    <a href="{resolve('checkers')}">Checkers</a>
     <a href="{resolve('chess')}">Chess</a>
     <a href="{resolve('go')}">Go</a>
+    <a href="{resolve('international_draughts')}">International Draughts</a>
     <a href="{resolve('shogi')}">Shogi</a>
     <a href="{resolve('xiangqi')}">Xiangqi</a>
   </footer>
@@ -62,6 +63,7 @@
     footer {
       display: flex;
       flex-direction: row;
+      flex-wrap: wrap;
 
       a {
         display: block;
@@ -76,3 +78,4 @@
     }
   }
 </style>
+

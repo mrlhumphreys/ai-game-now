@@ -5,17 +5,15 @@ interface Result {
   message: string;
 }
 
+import { unused } from '#lib/backgammon/logic/diceSet';
+
 import {
-  unused
-} from '#lib/backgammon/logic/diceSet';
-import {
-  playersTurn as gameStatePlayersTurn ,
-  rollPhase as gameStateRollPhase,
-  noMovesForPlayer
+  noMovesForPlayer,
+  playersTurn as gameStatePlayersTurn,
+  rollPhase as gameStateRollPhase
 } from '#lib/backgammon/logic/gameState';
-import {
-  winner as matchWinner
-} from '#lib/backgammon/logic/match';
+
+import { winner as matchWinner } from '#lib/backgammon/logic/match';
 
 export const getPassResult = function(match: Match, playerNumber: number): Result {
   if (winner(match)) {
@@ -59,4 +57,5 @@ export const movesAvailable = function(match: Match, playerNumber: number): bool
 
 export const allDiceUsed = function(match: Match): boolean {
   return unused(match.gameState.dice).length === 0;
-}
+};
+

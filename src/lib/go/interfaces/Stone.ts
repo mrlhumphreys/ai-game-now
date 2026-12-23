@@ -5,3 +5,4 @@ interface Stone {
 }
 
 export type { Stone as default };
+

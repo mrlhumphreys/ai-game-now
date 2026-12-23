@@ -1,5 +1,5 @@
-<script>
-  let { children } = $props(); 
+<script lang="ts">
+  let { children } = $props();
 </script>
 
 <div class="match_bar">
@@ -19,3 +19,4 @@
     flex-direction: row;
   }
 </style>
+

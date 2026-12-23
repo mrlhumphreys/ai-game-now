@@ -2,28 +2,26 @@ import type Match from '#lib/shogi/interfaces/Match';
 
 import {
   gameOver as gameStateGameOver,
-  winner as gameStateWinner,
-  selectedSquare,
-  selectedPieceInHand,
   deselectPiece,
-  selectPieceInHand,
   deselectPieceInHand,
-  move,
   drop,
+  move,
+  passTurn,
   promote,
+  selectedPieceInHand,
+  selectedSquare,
+  selectPieceInHand,
   selectPiece,
-  passTurn
+  winner as gameStateWinner
 } from '#lib/shogi/logic/gameState';
+
 import {
   getMoveResult,
   winnerMessage
 } from '#lib/shogi/logic/moveResult';
-import {
-  getPromoteResult
-} from '#lib/shogi/logic/promoteResult';
-import {
-  getPickupResult
-} from '#lib/shogi/logic/pickupResult';
+
+import { getPickupResult } from '#lib/shogi/logic/pickupResult';
+import { getPromoteResult } from '#lib/shogi/logic/promoteResult';
 
 export const winner = function(match: Match): number | null {
   if (match.promotion) {
@@ -192,3 +190,4 @@ export const notify = function(match: Match, message: string): boolean {
   match.notification = message;
   return true;
 };
+

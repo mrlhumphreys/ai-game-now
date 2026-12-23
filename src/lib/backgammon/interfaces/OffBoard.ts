@@ -1,4 +1,4 @@
-import type Piece from '$lib/backgammon/interfaces/Piece';
+import type Piece from '#lib/backgammon/interfaces/Piece';
 
 interface OffBoard {
   pieces: Array<Piece>;
@@ -6,3 +6,4 @@ interface OffBoard {
 }
 
 export type { OffBoard as default };
+

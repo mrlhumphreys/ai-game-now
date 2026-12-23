@@ -1,4 +1,4 @@
-import type PieceType from '$lib/shogi/types/PieceType';
+import type PieceType from '#lib/shogi/types/PieceType';
 
 const F_POINTS_UP = [
   '49.5,6',
@@ -134,10 +134,11 @@ const PIECE_POINTS_DOWN = {
 
 function calculatePointsString(pieceType: PieceType, playerNumber: number, pov: number): string {
   if (playerNumber === pov) {
-    return PIECE_POINTS_UP[pieceType];
+    return PIECE_POINTS_UP[pieceType as PieceType];
   } else {
-    return PIECE_POINTS_DOWN[pieceType];
+    return PIECE_POINTS_DOWN[pieceType as PieceType];
   }
 };
 
 export default calculatePointsString 
+

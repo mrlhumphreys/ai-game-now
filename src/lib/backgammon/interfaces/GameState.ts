@@ -1,7 +1,7 @@
-import type Die from '$lib/backgammon/interfaces/Die';
-import type Bar from '$lib/backgammon/interfaces/Bar';
-import type Point from '$lib/backgammon/interfaces/Point';
-import type OffBoard from '$lib/backgammon/interfaces/OffBoard';
+import type Bar from '#lib/backgammon/interfaces/Bar';
+import type Die from '#lib/backgammon/interfaces/Die';
+import type OffBoard from '#lib/backgammon/interfaces/OffBoard';
+import type Point from '#lib/backgammon/interfaces/Point';
 
 interface GameState {
   currentPlayerNumber: number;
@@ -14,3 +14,4 @@ interface GameState {
 }
 
 export type { GameState as default };
+

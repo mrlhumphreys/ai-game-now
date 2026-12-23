@@ -1,7 +1,9 @@
-<script>
-  import calculatePositionClass from '#lib/utils/calculatePositionClass';
+<script lang="ts">
+  import type PieceType from '#lib/shogi/types/PieceType';
+
   import calculatePieceInHandPositionClass from '#lib/shogi/logic/calculatePieceInHandPositionClass';
   import calculatePointsString from '#lib/shogi/logic/calculatePointsString';
+  import calculatePositionClass from '#lib/utils/calculatePositionClass';
 
   const PIECE_CHARACTERS = {
     "oushou": "王",
@@ -19,7 +21,7 @@
     "narikyou": "杏",
     "fuhyou": "歩",
     "tokin": "と"
-  }
+  };
 
   const PIECE_COLOURS = {
     "oushou": "#303030",
@@ -37,7 +39,7 @@
     "narikyou": "#CF0000",
     "fuhyou": "#303030",
     "tokin": "#CF0000"
-  }
+  };
 
   export let piece;
   export let pov;
@@ -49,8 +51,8 @@
   $: positionClass = context === 'square' ? calculatePositionClass(square, pov, 9, 9) : calculatePieceInHandPositionClass(piece, pov);
   $: backgroundColour = piece.selected ? '#ffffff' : '#3cc5de';
   $: pointsString = calculatePointsString(piece.type, piece.playerNumber, pov);
-  $: character = PIECE_CHARACTERS[piece.type];
-  $: characterColour = PIECE_COLOURS[piece.type];
+  $: character = PIECE_CHARACTERS[piece.type as PieceType];
+  $: characterColour = PIECE_COLOURS[piece.type as PieceType];
 </script>
 
 <div class={'piece ' + positionClass } data-id={piece.id}>
@@ -76,3 +78,4 @@
     z-index: 1;
   }
 </style>
+

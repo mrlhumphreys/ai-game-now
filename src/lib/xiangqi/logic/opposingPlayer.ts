@@ -3,3 +3,4 @@ const opposingPlayer = function(playerNumber: number): number {
 };
 
 export default opposingPlayer
+

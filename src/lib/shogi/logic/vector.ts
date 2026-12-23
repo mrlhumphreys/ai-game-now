@@ -1,4 +1,4 @@
-import type Point from '$lib/shogi/interfaces/Point';
+import type Point from '#lib/shogi/interfaces/Point';
 
 export const distance = function(from: Point, to: Point): number {
   return Math.max(Math.abs(dx(from, to)), Math.abs(dy(from, to)));
@@ -53,3 +53,4 @@ export const orthogonal = function(from: Point, to: Point): boolean {
 export const diagonal = function(from: Point, to: Point): boolean {
   return Math.abs(dx(from, to)) === Math.abs(dy(from, to));
 };
+

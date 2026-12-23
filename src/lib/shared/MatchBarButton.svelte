@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   let { label, onclick } = $props(); 
 </script>
 
@@ -32,3 +32,4 @@
     }
   }
 </style>
+

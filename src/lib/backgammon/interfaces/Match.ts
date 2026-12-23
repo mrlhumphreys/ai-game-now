@@ -1,7 +1,7 @@
-import type GameState from '$lib/backgammon/interfaces/GameState';
-import type Player from '$lib/backgammon/interfaces/Player';
-import type Action from '$lib/backgammon/interfaces/Action';
-import type Move from '$lib/backgammon/interfaces/Move';
+import type Action from '#lib/backgammon/interfaces/Action';
+import type GameState from '#lib/backgammon/interfaces/GameState';
+import type Move from '#lib/backgammon/interfaces/Move';
+import type Player from '#lib/backgammon/interfaces/Player';
 
 interface Match {
   id: number;
@@ -14,3 +14,4 @@ interface Match {
 }
 
 export type { Match as default };
+

@@ -2,6 +2,7 @@ import backgammonMoveParser from './backgammonMoveParser'
 import checkersMoveParser from './checkersMoveParser'
 import chessMoveParser from './chessMoveParser'
 import goMoveParser from './goMoveParser'
+import internationalDraughtsMoveParser from './internationalDraughtsMoveParser'
 import shogiMoveParser from './shogiMoveParser'
 import xiangqiMoveParser from './xiangqiMoveParser'
 
@@ -15,6 +16,8 @@ const moveParser = function(game: string): Function {
       return chessMoveParser;
     case 'go':
       return goMoveParser;
+    case 'international_draughts':
+      return internationalDraughtsMoveParser;
     case 'shogi':
       return shogiMoveParser;
     case 'xiangqi':

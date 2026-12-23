@@ -1,8 +1,9 @@
-import type Die from '#lib/backgammon/interfaces/Die';
-import type Point from '#lib/backgammon/interfaces/Point';
 import type Bar from '#lib/backgammon/interfaces/Bar';
-import type OffBoard from '#lib/backgammon/interfaces/OffBoard';
+import type Die from '#lib/backgammon/interfaces/Die';
 import type GameState from '#lib/backgammon/interfaces/GameState';
+import type OffBoard from '#lib/backgammon/interfaces/OffBoard';
+import type Point from '#lib/backgammon/interfaces/Point';
+
 import exists from '#lib/utils/exists';
 
 const pointToString = function(point: Point | Bar | OffBoard): string {

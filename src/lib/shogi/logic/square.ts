@@ -3,8 +3,8 @@ import type Piece from '#lib/shogi/interfaces/Piece';
 import type Square from '#lib/shogi/interfaces/Square';
 
 import {
-  select as pieceSelect,
-  deselect as pieceDeselect
+  deselect as pieceDeselect,
+  select as pieceSelect
 } from '#lib/shogi/logic/piece';
 
 export const occupied = function(square: Square): boolean {
@@ -93,3 +93,4 @@ export const deselect = function(square: Square): boolean {
     return false;
   }
 };
+

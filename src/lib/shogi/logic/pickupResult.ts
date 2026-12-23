@@ -1,14 +1,13 @@
-import type Piece from '#lib/shogi/interfaces/Piece';
 import type Match from '#lib/shogi/interfaces/Match';
+import type Piece from '#lib/shogi/interfaces/Piece';
 
 import {
   findPieceInHand,
-  selectedPieceInHand as gameStateSelectedPieceInHand,
-  playersTurn as gameStatePlayersTurn
+  playersTurn as gameStatePlayersTurn,
+  selectedPieceInHand as gameStateSelectedPieceInHand
 } from '#lib/shogi/logic/gameState';
-import {
-  winner,
-} from '#lib/shogi/logic/match';
+
+import { winner } from '#lib/shogi/logic/match';
 
 interface Result {
   name: string;
@@ -52,3 +51,4 @@ export const selectedPieceInHand = function(match: Match): Piece | undefined {
 export const pieceNotFound = function(match: Match, touchedPieceId: number): boolean {
   return findPieceInHand(match.gameState, touchedPieceId) === undefined;
 };
+

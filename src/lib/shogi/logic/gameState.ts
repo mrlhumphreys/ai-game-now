@@ -1,43 +1,44 @@
+import type GameState from '#lib/shogi/interfaces/GameState';
 import type Piece from '#lib/shogi/interfaces/Piece';
 import type Square from '#lib/shogi/interfaces/Square';
-import type GameState from '#lib/shogi/interfaces/GameState';
 
-import diff from '#lib/utils/diff';
 import deepClone from '#lib/utils/deepClone';
+import diff from '#lib/utils/diff';
+
+import {
+  deselectPiece as handDeselectPiece,
+  findById as handFindById,
+  popPiece,
+  pushPiece,
+  selectPiece as handSelectPiece
+} from '#lib/shogi/logic/hand';
 
 import {
   destinations,
+  hasLegalMovesFromY,
   promotable,
-  promote as piecePromote,
-  hasLegalMovesFromY
+  promote as piecePromote
 } from '#lib/shogi/logic/piece';
+
 import {
+  addPiece,
+  compulsoryPromotionZone,
+  deselect,
   occupied,
   promotionZone,
-  compulsoryPromotionZone,
-  addPiece,
   removePiece,
-  select,
-  deselect
+  select
 } from '#lib/shogi/logic/square';
+
 import {
-  findSelected,
+  between,
   findById,
   findOuForPlayer,
-  threatenedBy,
-  threatsToSquare,
+  findSelected,
   pinnedToSquare,
-  between,
-  occupiedByPlayer,
-  excludingPieceType
+  threatenedBy,
+  threatsToSquare
 } from '#lib/shogi/logic/squareSet';
-import {
-  findById as handFindById,
-  pushPiece,
-  popPiece,
-  selectPiece as handSelectPiece,
-  deselectPiece as handDeselectPiece
-} from '#lib/shogi/logic/hand';
 
 export const gameOver = function(gameState: GameState): boolean {
   return inCheckmate(gameState, 1) || inCheckmate(gameState, 2);
@@ -50,7 +51,7 @@ export const selectedSquare = function(gameState: GameState): Square | undefined
 export const selectedPieceInHand = function(gameState: GameState): Piece | undefined {
   let hand = gameState.hands.find(function(h) { return h.playerNumber == gameState.currentPlayerNumber; });
   if (hand !== undefined) {
-    return hand.pieces.find(function(p) { return p.selected });
+    return hand.pieces.find(function(p: Piece) { return p.selected });
   } else {
     return undefined;
   }
@@ -161,7 +162,7 @@ export const threatsToOuCanBeBlocked = function(gameState: GameState, playerNumb
             let threatsToBetween = threatsToSquare(gameState.squares, b, opposingPlayer, gameState);
             // exclude threat to threats that are pinned
             let hasThreats = diff(threatsToBetween, pinnedToOu).length > 0;
-            let canDrop = playerHand.pieces.some((p) => {
+            let canDrop = playerHand.pieces.some((p: Piece) => {
               return hasLegalMovesFromY(p, b.y);
             });
             return hasThreats || canDrop;
@@ -337,3 +338,4 @@ export const passTurn = function(gameState: GameState): boolean {
   }
   return true;
 };
+

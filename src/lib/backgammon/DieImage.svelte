@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import DieFaceOne from '#lib/backgammon/DieFaceOne.svelte'
   import DieFaceTwo from '#lib/backgammon/DieFaceTwo.svelte'
   import DieFaceThree from '#lib/backgammon/DieFaceThree.svelte'
@@ -13,7 +13,7 @@
   $: background = calculateDieBackgroundColour(used);
   $: colour = calculateDieColour(used);
 
-  function calculateDieBackgroundColour(used) {
+  function calculateDieBackgroundColour(used: boolean): string {
     if (used) {
       return '#ffffff';
     } else {
@@ -21,7 +21,7 @@
     }
   }
 
-  function calculateDieColour(used) {
+  function calculateDieColour(used: boolean): string {
     if (used) {
       return '#d0d0d0';
     } else {

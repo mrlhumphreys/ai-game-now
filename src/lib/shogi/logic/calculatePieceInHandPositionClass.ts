@@ -1,4 +1,4 @@
-import type Piece from '$lib/shogi/interfaces/Piece';
+import type Piece from '#lib/shogi/interfaces/Piece';
 
 const calculatePieceInHandPositionClass = function(piece: Piece, pov: number): string {
   let position;

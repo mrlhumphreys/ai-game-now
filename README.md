@@ -14,6 +14,8 @@ https://mrlhumphreys.github.io/ai-game-now/
 * Backgammon
 * Chess
 * Go
+* Shogi
+* Xiangqi
 
 ## Environment Variables 
 

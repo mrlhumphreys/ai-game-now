@@ -5,3 +5,4 @@ interface Die {
 }
 
 export type { Die as default };
+

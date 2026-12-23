@@ -1,21 +1,23 @@
-import type Square from '#lib/checkers/interfaces/Square';
 import type Point from '#lib/checkers/interfaces/Point';
 import type Piece from '#lib/checkers/interfaces/Piece';
+import type Square from '#lib/checkers/interfaces/Square';
+
+import {
+  deselect as pieceDeselect,
+  promote as piecePromote,
+  select as pieceSelect
+} from '#lib/checkers/logic/piece';
+
 import { 
-  occupiedByPlayer as squareSetOccupiedByPlayer, 
-  squaresAwayFrom,
-  inDirectionOf,
-  unoccupied as squareSetUnoccupied,
-  occupiedByOpponentOf as squareSetOccupiedByOpponentOf,
+  allPossibleJumps,
   between,
   diagonal,
-  allPossibleJumps
+  inDirectionOf,
+  occupiedByOpponentOf as squareSetOccupiedByOpponentOf,
+  occupiedByPlayer as squareSetOccupiedByPlayer, 
+  squaresAwayFrom,
+  unoccupied as squareSetUnoccupied
 } from '#lib/checkers/logic/squareSet';
-import {
-  select as pieceSelect,
-  deselect as pieceDeselect,
-  promote as piecePromote
-} from '#lib/checkers/logic/piece';
 
 export const occupied = function(square: Square): boolean {
   return square.piece !== null;
@@ -94,7 +96,7 @@ export const possibleMoves = function(square: Square, piece: Piece, squares: Arr
 
 export const lastRankForPlayer = function(square: Square, playerNumber: number): boolean {
   return (playerNumber === 1 && square.y === 0) || (playerNumber === 2 && square.y === 7);
-}
+};
 
 export const select = function(square: Square): boolean {
   if (square.piece !== null) {
@@ -129,3 +131,4 @@ export const promote = function(square: Square): boolean {
     return false;
   }
 };
+

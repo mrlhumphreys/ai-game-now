@@ -1,20 +1,21 @@
-import type Point from '#lib/backgammon/interfaces/Point';
 import type Bar from '#lib/backgammon/interfaces/Bar';
-import type OffBoard from '#lib/backgammon/interfaces/OffBoard';
 import type Die from '#lib/backgammon/interfaces/Die';
+import type OffBoard from '#lib/backgammon/interfaces/OffBoard';
+import type Point from '#lib/backgammon/interfaces/Point';
 
 import {
-  unused,
+  filterEqualToNumber,
   filterGreaterThanOrEqualToNumber,
-  filterEqualToNumber
+  unused
 } from '#lib/backgammon/logic/diceSet';
+
 import {
-  empty,
-  ownedBy,
-  enemyBlot,
-  home,
-  distanceFromOffBoard,
   deselect as pointDeselect,
+  distanceFromOffBoard,
+  enemyBlot,
+  empty,
+  home,
+  ownedBy,
   select as pointSelect
 } from '#lib/backgammon/logic/point';
 
@@ -143,3 +144,4 @@ export const deselect = function(points: Array<Point>): boolean {
     return false;
   }
 };
+

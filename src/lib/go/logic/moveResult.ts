@@ -1,24 +1,21 @@
 import type Match from '#lib/go/interfaces/Match';
 import type Point from '#lib/go/interfaces/Point';
 
-import exists from '#lib/utils/exists';
 import deepClone from '#lib/utils/deepClone';
+import exists from '#lib/utils/exists';
+
+import { winner } from '#lib/go/logic/match';
+import { occupied } from '#lib/go/logic/point';
 
 import {
-  winner
-} from '#lib/go/logic/match';
-import {
-  findById,
-  libertiesFor,
-  surroundedByEnemies as pointSetSurroundedByEnemies,
   deprivesLiberties as pointSetDeprivesLiberties,
   deprivesOpponentsLiberties as pointSetDeprivesOpponentsLiberties,
+  findById,
+  libertiesFor,
+  minify,
   performMove,
-  minify
+  surroundedByEnemies as pointSetSurroundedByEnemies
 } from '#lib/go/logic/pointSet';
-import {
-  occupied
-} from '#lib/go/logic/point';
 
 interface Result {
   name: string;
@@ -94,7 +91,7 @@ export const deprivesLiberties = function(match: Match, proposedPointId: string,
   } else {
     return false;
   }
-}
+};
 
 export const deprivesOpponentsLiberties = function(match: Match, proposedPointId: string, playerNumber: number): boolean {
   let point = proposedPoint(match, proposedPointId);
@@ -103,7 +100,7 @@ export const deprivesOpponentsLiberties = function(match: Match, proposedPointId
   } else {
     return false;
   }
-}
+};
 
 export const koRuleViolation = function(match: Match, proposedPointId: string, playerNumber: number): boolean {
   let point = proposedPoint(match, proposedPointId);

@@ -1,4 +1,4 @@
-import type Piece from '$lib/checkers/interfaces/Piece';
+import type Piece from '#lib/checkers/interfaces/Piece';
 
 export const direction = function(piece: Piece): number {
   return (piece.playerNumber === 1 ? -1 : 1);

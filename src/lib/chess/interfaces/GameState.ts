@@ -1,5 +1,5 @@
-import type Square from '$lib/chess/interfaces/Square';
-import type CastleMove from '$lib/chess/interfaces/CastleMove';
+import type CastleMove from '#lib/chess/interfaces/CastleMove';
+import type Square from '#lib/chess/interfaces/Square';
 
 interface GameState {
   currentPlayerNumber: number;
@@ -11,3 +11,4 @@ interface GameState {
 }
 
 export type { GameState as default };
+

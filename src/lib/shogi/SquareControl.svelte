@@ -1,5 +1,6 @@
-<script>
+<script lang="ts">
   import calculatePositionClass from '#lib/utils/calculatePositionClass';
+
   export let square;
   export let pov;
   export let touchSquare;

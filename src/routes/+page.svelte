@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import { resolve } from '$app/paths';
 </script>
 
@@ -9,10 +9,11 @@
 
  <main>
    <ul class="games">
-     <li><a class="game" href="{resolve('checkers')}">Checkers</a></li>
      <li><a class="game" href="{resolve('backgammon')}">Backgammon</a></li>
+     <li><a class="game" href="{resolve('checkers')}">Checkers</a></li>
      <li><a class="game" href="{resolve('chess')}">Chess</a></li>
      <li><a class="game" href="{resolve('go')}">Go</a></li>
+     <li><a class="game" href="{resolve('international_draughts')}">International Draughts</a></li>
      <li><a class="game" href="{resolve('shogi')}">Shogi</a></li>
      <li><a class="game" href="{resolve('xiangqi')}">Xiangqi</a></li>
    </ul>
@@ -50,7 +51,7 @@
         width: 300px;
         text-align: center;
         text-decoration: none;
-        font-size: 3em;
+        font-size: 1.5em;
         color: colors.$gray-20;
         background-color: colors.$spot-colour;
 
@@ -62,3 +63,4 @@
     }
   }
 </style>
+

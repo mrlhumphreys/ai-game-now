@@ -1,7 +1,9 @@
 import type Match from '#lib/checkers/interfaces/Match';
+
 import DEFAULT_MATCH_ATTRIBUTES from '#lib/checkers/logic/DEFAULT_MATCH_ATTRIBUTES';
-import tossCoin from '#lib/utils/tossCoin';
+
 import deepClone from '#lib/utils/deepClone';
+import tossCoin from '#lib/utils/tossCoin';
 
 const buildMatchAttributes = function(playerNumber?: number): Match {
   let matchAttributes = deepClone(DEFAULT_MATCH_ATTRIBUTES);

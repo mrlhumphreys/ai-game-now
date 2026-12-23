@@ -1,5 +1,5 @@
-import type Point from '$lib/go/interfaces/Point';
-import type PlayerStat from '$lib/go/interfaces/PlayerStat';
+import type PlayerStat from '#lib/go/interfaces/PlayerStat';
+import type Point from '#lib/go/interfaces/Point';
 
 interface GameState {
   currentPlayerNumber: number;
@@ -9,3 +9,4 @@ interface GameState {
 }
 
 export type { GameState as default };
+

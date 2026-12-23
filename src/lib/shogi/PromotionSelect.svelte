@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import PromotionOption from '#lib/shogi/PromotionOption.svelte';
 
   export let display;
@@ -67,3 +67,4 @@
     }
   }
 </style>
+

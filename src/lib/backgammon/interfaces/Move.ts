@@ -4,3 +4,4 @@ interface Move {
 }
 
 export type { Move as default };
+

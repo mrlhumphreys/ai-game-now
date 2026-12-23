@@ -4,3 +4,4 @@ interface Conditions {
 }
 
 export type { Conditions as default };
+

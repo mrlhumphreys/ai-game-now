@@ -1,5 +1,6 @@
-<script>
+<script lang="ts">
   import calculatePieceInHandPositionClass from '#lib/shogi/logic/calculatePieceInHandPositionClass';
+
   export let piece;
   export let pov;
   export let touchPieceInHand;

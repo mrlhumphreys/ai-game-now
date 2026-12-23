@@ -1,7 +1,7 @@
-import type GameState from '$lib/chess/interfaces/GameState';
-import type Player from '$lib/chess/interfaces/Player';
-import type Action from '$lib/chess/interfaces/Action';
-import type CurrentMove from '$lib/chess/interfaces/CurrentMove';
+import type Action from '#lib/chess/interfaces/Action';
+import type CurrentMove from '#lib/chess/interfaces/CurrentMove';
+import type GameState from '#lib/chess/interfaces/GameState';
+import type Player from '#lib/chess/interfaces/Player';
 
 interface Match {
   id: number;
@@ -15,3 +15,4 @@ interface Match {
 }
 
 export type { Match as default };
+

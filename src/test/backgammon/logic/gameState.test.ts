@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+
 import defaultGameState from '../fixtures/defaultGameState';
 import playerTwoGameState from '../fixtures/playerTwoGameState';
 import moveGameState from '../fixtures/moveGameState';
@@ -14,6 +15,8 @@ import noDestinationsAllPiecesHomeCanBearOffGameState from '../fixtures/noDestin
 import allPiecesOffBoardGameState from '../fixtures/allPiecesOffBoardGameState';
 import playerOneWinnerGameState from '../fixtures/playerOneWinnerGameState';
 import playerTwoWinnerGameState from '../fixtures/playerTwoWinnerGameState';
+
+import type Piece from '#lib/backgammon/interfaces/Piece';
 
 import {
   selectedPoint,
@@ -350,7 +353,7 @@ describe('move', () => {
 
       if (toPoint !== undefined) {
         expect(toPoint.pieces.length).toEqual(1);
-        toPoint.pieces.forEach((p) => {
+        toPoint.pieces.forEach((p: Piece) => {
           expect(p.playerNumber).toEqual(playerNumber);
         });
       } else {

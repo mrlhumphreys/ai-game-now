@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import capitalize from '#lib/utils/capitalize';
 
   export let games;

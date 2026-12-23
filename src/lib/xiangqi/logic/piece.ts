@@ -1,27 +1,27 @@
+import type GameState from '#lib/xiangqi/interfaces/GameState';
 import type Piece from '#lib/xiangqi/interfaces/Piece';
 import type Square from '#lib/xiangqi/interfaces/Square';
-import type GameState from '#lib/xiangqi/interfaces/GameState';
 
 import {
-  includes,
-  union,
-  where,
-  inRange,
   atRange,
+  betweenContainsExactlyOnePiece,
+  betweenContainsAtLeastOnePiece,
+  diagonal,
+  findKingForPlayer,
+  includes,
   inDirection,
+  inRange,
   ranksAbove,
   ranksBelow,
   sameRank,
-  diagonal,
-  orthogonal,
   notOrthogonalOrDiagonal,
-  unoccupiedOrOccupiedByOpponentOf,
   occupiedByOpponentOf,
-  unoccupied,
+  orthogonal,
   unblocked,
-  betweenContainsExactlyOnePiece,
-  betweenContainsAtLeastOnePiece,
-  findKingForPlayer
+  unoccupied,
+  unoccupiedOrOccupiedByOpponentOf,
+  union,
+  where,
 } from '#lib/xiangqi/logic/squareSet';
 
 const PALACE_X_COORDINATES = [3, 4, 5];
@@ -54,7 +54,7 @@ export const destinations = function(piece: Piece, square: Square, gameState: Ga
     default:
       return [];
   }
-}
+};
 
 export const captureSquares = function(piece: Piece, square: Square, gameState: GameState): Array<Square> {
   return destinations(piece, square, gameState);
@@ -156,7 +156,7 @@ const cannonDestinations = function(piece: Piece, square: Square, gameState: Gam
   let orthogonalSquares = orthogonal(gameState.squares, square);
   let occupiedByOpponentOfSquares = occupiedByOpponentOf(orthogonalSquares, piece.playerNumber);
 
-  let moveableSquares = unoccupied(orthogonalSquares, piece.playerNumber);
+  let moveableSquares = unoccupied(orthogonalSquares);
   if (ignoreBlocks) {
     let jumpableSquares = betweenContainsAtLeastOnePiece(occupiedByOpponentOfSquares, square, gameState.squares);
     return union(jumpableSquares, moveableSquares);
@@ -165,3 +165,4 @@ const cannonDestinations = function(piece: Piece, square: Square, gameState: Gam
     return union(jumpableSquares, unblocked(moveableSquares, square, gameState.squares));
   }
 };
+

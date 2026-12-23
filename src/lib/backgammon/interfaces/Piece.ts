@@ -4,3 +4,4 @@ interface Piece {
 }
 
 export type { Piece as default };
+

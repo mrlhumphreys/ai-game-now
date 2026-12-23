@@ -1,5 +1,5 @@
-import type GameState from '$lib/shogi/interfaces/GameState';
-import type Piece from '$lib/shogi/interfaces/Piece';
+import type GameState from '#lib/shogi/interfaces/GameState';
+import type Piece from '#lib/shogi/interfaces/Piece';
 
 const parsePiece = function(char: string, id: number, promotedPiece: boolean): Piece | null {
   if (promotedPiece) {
@@ -217,3 +217,4 @@ const fenToGameState = function(fen: string): GameState | null {
 };
 
 export default fenToGameState
+

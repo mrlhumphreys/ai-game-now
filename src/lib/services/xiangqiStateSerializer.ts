@@ -1,5 +1,5 @@
-import type GameState from '$lib/xiangqi/interfaces/GameState';
-import type PieceType from '$lib/xiangqi/types/PieceType';
+import type GameState from '#lib/xiangqi/interfaces/GameState';
+import type PieceType from '#lib/xiangqi/types/PieceType';
 
 function hasKey<O extends object>(obj: O, key: PropertyKey): key is keyof O {
   return key in obj;
@@ -92,3 +92,4 @@ const generateBoardState = function(state: GameState): string {
 };
 
 export default xiangqiStateSerializer
+

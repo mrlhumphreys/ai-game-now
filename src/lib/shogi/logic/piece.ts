@@ -1,19 +1,19 @@
+import type GameState from '#lib/shogi/interfaces/GameState';
 import type Piece from '#lib/shogi/interfaces/Piece';
 import type Square from '#lib/shogi/interfaces/Square';
-import type GameState from '#lib/shogi/interfaces/GameState';
 
 import {
-  includes,
-  union,
-  inRange,
   atRange,
-  inDirection,
-  ranksAway,
-  filesAway,
   diagonal,
+  filesAway,
+  includes,
+  inDirection,
+  inRange,
+  ranksAway,
   orthogonal,
+  unblocked,
   unoccupiedOrOccupiedByOpponentOf,
-  unblocked
+  union
 } from '#lib/shogi/logic/squareSet';
 
 export const canMove = function(piece: Piece, from: Square, to: Square, gameState: GameState): boolean {

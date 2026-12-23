@@ -1,4 +1,4 @@
-import type Piece from '$lib/shogi/interfaces/Piece';
+import type Piece from '#lib/shogi/interfaces/Piece';
 
 interface Hand {
   playerNumber: number;
@@ -6,3 +6,4 @@ interface Hand {
 }
 
 export type { Hand as default };
+

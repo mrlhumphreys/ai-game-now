@@ -1,4 +1,5 @@
 import type Die from '#lib/backgammon/interfaces/Die';
+
 import {
   use as dieUse,
   roll as dieRoll

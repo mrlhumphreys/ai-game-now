@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   export let touchPromotionOption;
   export let value;
 </script>
@@ -27,3 +27,4 @@
     }
   }
 </style>
+

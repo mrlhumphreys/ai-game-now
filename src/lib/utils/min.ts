@@ -8,3 +8,4 @@ const min = function(array: Array<number>): number | null {
 };
 
 export default min;
+

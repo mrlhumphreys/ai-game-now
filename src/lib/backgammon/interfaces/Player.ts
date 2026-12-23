@@ -5,3 +5,4 @@ interface Player {
 }
 
 export type { Player as default };
+

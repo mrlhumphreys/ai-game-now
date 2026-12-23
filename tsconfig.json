@@ -1,15 +1,20 @@
 {
-	"extends": "$app/tsconfig",
+  "extends": "$app/tsconfig",
   "include": ["src/**/*"], 
-	"compilerOptions": {
-		"strict": true,
-		"allowUnreachableCode": false,
-		"exactOptionalPropertyTypes": true,
-		"noImplicitAny": true,
-		"noImplicitOverride": true,
-		"noImplicitReturns": true,
-		"noImplicitThis": true,
-		"noFallthroughCasesInSwitch": true,
-		"noUncheckedIndexedAccess": true
-	}
+  "compilerOptions": {
+    "paths": {
+			"#lib": [ "./src/lib" ],
+			"#lib/*": [ "./src/lib/*" ]
+    },
+    "target": "es2016",
+    "strict": true,
+    "allowUnreachableCode": false,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitAny": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noImplicitThis": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true
+  }
 }

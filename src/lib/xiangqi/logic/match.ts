@@ -1,14 +1,15 @@
 import type Match from '#lib/xiangqi/interfaces/Match';
 
 import {
-  gameOver as gameStateGameOver,
-  winner as gameStateWinner,
-  selectedSquare,
   deselectPiece,
+  gameOver as gameStateGameOver,
   move,
+  passTurn,
+  selectedSquare,
   selectPiece,
-  passTurn
+  winner as gameStateWinner
 } from '#lib/xiangqi/logic/gameState';
+
 import {
   getMoveResult,
   winnerMessage
@@ -85,3 +86,4 @@ export const notify = function(match: Match, message: string): boolean {
   match.notification = message;
   return true;
 };
+

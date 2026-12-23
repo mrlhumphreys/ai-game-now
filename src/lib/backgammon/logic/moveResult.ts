@@ -1,40 +1,43 @@
-import type OffBoard from '#lib/backgammon/interfaces/OffBoard';
 import type Bar from '#lib/backgammon/interfaces/Bar';
-import type Point from '#lib/backgammon/interfaces/Point';
-import type Move from '#lib/backgammon/interfaces/Move';
 import type Match from '#lib/backgammon/interfaces/Match';
+import type Move from '#lib/backgammon/interfaces/Move';
+import type OffBoard from '#lib/backgammon/interfaces/OffBoard';
+import type Piece from '#lib/backgammon/interfaces/Piece';
+import type Point from '#lib/backgammon/interfaces/Point';
+
+import { noPiecesOwnedByPlayer } from './bar';
 
 import {
-  piecesOwnedByPlayer
-} from '#lib/backgammon/logic/offBoard';
-import {
-  ownedByOpponent as pointOwnedByOpponent,
-  blocked,
-  distanceFromOffBoard,
-  empty
-} from '#lib/backgammon/logic/point';
-import {
-  unused,
-  filterGreaterThanOrEqualToNumber,
   filterEqualToNumber,
+  filterGreaterThanOrEqualToNumber,
   findByNumber,
-  highestUnused
+  highestUnused,
+  unused
 } from '#lib/backgammon/logic/diceSet';
+
 import {
-  backPointForPlayer,
-  somePiecesNotHome,
-  destinations
-} from '#lib/backgammon/logic/pointSet';
-import {
-  selectedPoint as gameStateSelectedPoint,
   findPoint,
   playersTurn as gameStatePlayersTurn,
-  rollPhase as gameStateRollPhase
+  rollPhase as gameStateRollPhase,
+  selectedPoint as gameStateSelectedPoint
 } from '#lib/backgammon/logic/gameState';
+
+import { winner as matchWinner } from '#lib/backgammon/logic/match';
+
+import { piecesOwnedByPlayer } from '#lib/backgammon/logic/offBoard';
+
 import {
-  winner as matchWinner
-} from '#lib/backgammon/logic/match';
-import {noPiecesOwnedByPlayer} from './bar';
+  blocked,
+  distanceFromOffBoard,
+  empty,
+  ownedByOpponent as pointOwnedByOpponent
+} from '#lib/backgammon/logic/point';
+
+import {
+  backPointForPlayer,
+  destinations,
+  somePiecesNotHome
+} from '#lib/backgammon/logic/pointSet';
 
 interface Result {
   name: string;
@@ -203,7 +206,7 @@ export const touchedOwnedByOpponent = function(match: Match, playerNumber: numbe
 
 // unselected point
 export const barHasPieces = function(match: Match, playerNumber: number): boolean {
-  return match.gameState.bar.pieces.some((p) => {
+  return match.gameState.bar.pieces.some((p: Piece) => {
     return p.playerNumber === playerNumber;
   });
 };
@@ -377,3 +380,4 @@ export const winnerMessage = function(match: Match): string {
     return '';
   }
 };
+

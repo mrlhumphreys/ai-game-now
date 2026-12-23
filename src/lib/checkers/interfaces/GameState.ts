@@ -1,4 +1,4 @@
-import type Square from '$lib/checkers/interfaces/Square';
+import type Square from '#lib/checkers/interfaces/Square';
 
 interface GameState {
   currentPlayerNumber: number;
@@ -6,3 +6,4 @@ interface GameState {
 }
 
 export type { GameState as default };
+

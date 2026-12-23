@@ -1,8 +1,8 @@
-import type Piece from '$lib/backgammon/interfaces/Piece';
-import type Bar from '$lib/backgammon/interfaces/Bar';
+import type Bar from '#lib/backgammon/interfaces/Bar';
+import type Piece from '#lib/backgammon/interfaces/Piece';
 
 export const piecesOwnedByPlayer = function(bar: Bar, playerNumber: number): Array<Piece> {
-  return bar.pieces.filter((p) => {
+  return bar.pieces.filter((p: Piece) => {
     return p.playerNumber === playerNumber;
   });
 };
@@ -46,3 +46,4 @@ export const pop = function(bar: Bar, playerNumber: number): Piece | undefined {
 
   return piece;
 };
+

@@ -1,4 +1,4 @@
-<script >
+<script lang="ts">
   import calculatePositionClass from '#lib/utils/calculatePositionClass';
   export let point;
   export let pov;
@@ -21,3 +21,4 @@
     z-index: 2;
   }
 </style>
+

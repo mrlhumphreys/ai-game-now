@@ -6,17 +6,18 @@ import maxBy from '#lib/utils/maxBy';
 import sum from '#lib/utils/sum';
 
 import {
-  findById,
-  minify,
-  performMove,
-  markTerritories,
-  territoriesFor
-} from '#lib/go/logic/pointSet';
-import {
-  markAsContinuing,
   addToPrisonerCount,
+  markAsContinuing,
   markAsPassed
 } from '#lib/go/logic/playerStat';
+
+import {
+  findById,
+  markTerritories,
+  minify,
+  performMove,
+  territoriesFor
+} from '#lib/go/logic/pointSet';
 
 interface PlayerScore {
   playerNumber: number;
@@ -52,7 +53,7 @@ export const move = function(gameState: GameState, playerNumber: number, pointId
   } else {
     return false;
   }
-}
+};
 
 export const pass = function(gameState: GameState, playerNumber: number): boolean {
   if (playerNumber === gameState.currentPlayerNumber) {
@@ -77,7 +78,7 @@ export const pass = function(gameState: GameState, playerNumber: number): boolea
   } else {
     return false;
   }
-}
+};
 
 export const score = function(gameState: GameState): Array<PlayerScore> {
   return [
@@ -101,11 +102,11 @@ export const winner = function(gameState: GameState): number | null {
   } else {
     return null;
   }
-}
+};
 
 export const playerScore = function(gameState: GameState, playerNumber: number): number {
   return prisonerCount(gameState, playerNumber) + territoryCount(gameState, playerNumber);
-}
+};
 
 export const prisonerCount = function(gameState: GameState, playerNumber: number): number {
   let playerStat = gameState.playerStats.find(function(ps: PlayerStat) {
@@ -116,20 +117,20 @@ export const prisonerCount = function(gameState: GameState, playerNumber: number
   } else {
     return 0;
   }
-}
+};
 
 export const territoryCount = function(gameState: GameState, playerNumber: number): number {
   return sum(territoriesFor(gameState.points, playerNumber), function(t: Array<Point>) {
     return t.length;
   });
-}
+};
 
 export const passTurn = function(gameState: GameState): boolean {
   gameState.currentPlayerNumber = nextPlayerNumber(gameState);
   return true;
-}
+};
 
 export const nextPlayerNumber = function(gameState: GameState): number {
   return gameState.currentPlayerNumber === 1 ? 2 : 1;
-}
+};
 

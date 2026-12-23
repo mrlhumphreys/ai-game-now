@@ -412,10 +412,12 @@ describe('deselectSquares', () => {
 
 describe('unmarkSquares', () => {
   it('must unmark squares', () => {
-    let markedSquare = { id: 1, x: 3, y: 3, piece: null, marked: true }; 
-    let unmarkedSquare = { id: 1, x: 3, y: 3, piece: null, marked: false }; 
+    let markedSquareA = { id: 1, x: 3, y: 3, piece: null, marked: true }; 
+    let markedSquareB = { id: 2, x: 4, y: 4, piece: null, marked: true }; 
+    let unmarkedSquare = { id: 3, x: 5, y: 5, piece: null, marked: false }; 
     let squares = [
-      markedSquare,
+      markedSquareA,
+      markedSquareB,
       unmarkedSquare
     ];
     let result = unmarkSquares(squares);

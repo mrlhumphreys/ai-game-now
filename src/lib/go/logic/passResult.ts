@@ -1,9 +1,8 @@
 import type Match from '#lib/go/interfaces/Match';
 
 import exists from '#lib/utils/exists';
-import {
-  winner
-} from '#lib/go/logic/match';
+
+import { winner } from '#lib/go/logic/match';
 
 interface Result {
   name: string;
@@ -20,5 +19,5 @@ export const getPassResult = function(match: Match, playerNumber: number): Resul
   }
 
   return { name: 'PassValid', message: 'Player passes.' };
-}
+};
 

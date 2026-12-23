@@ -1,5 +1,5 @@
-import type GameState from '$lib/xiangqi/interfaces/GameState';
-import type Piece from '$lib/xiangqi/interfaces/Piece';
+import type GameState from '#lib/xiangqi/interfaces/GameState';
+import type Piece from '#lib/xiangqi/interfaces/Piece';
 
 const parsePiece = function(char: string, id: number): Piece | null {
   switch(char) {
@@ -158,3 +158,4 @@ const fenToGameState = function(fen: string): GameState | null {
 };
 
 export default fenToGameState
+

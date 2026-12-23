@@ -1,21 +1,24 @@
 import type GameState from '#lib/checkers/interfaces/GameState';
 import type Square from '#lib/checkers/interfaces/Square';
+
 import eachCons from '#lib/utils/eachCons';
+
 import {
-  selected,
-  allMovesForPlayer,
-  findById,
-  filterByIds,
-  deselectSquares as squaresDeselectSquares,
-  unmarkSquares as squareUnmarkSquares,
-  between
-} from '#lib/checkers/logic/squareSet';
-import {
-  select,
-  mark,
   lastRankForPlayer,
-  promote
+  mark,
+  promote,
+  select
 } from '#lib/checkers/logic/square';
+
+import {
+  allMovesForPlayer,
+  between,
+  deselectSquares as squaresDeselectSquares,
+  filterByIds,
+  findById,
+  selected,
+  unmarkSquares as squareUnmarkSquares
+} from '#lib/checkers/logic/squareSet';
 
 export const selectedSquare = function(gameState: GameState): Square | undefined {
   return selected(gameState.squares);
@@ -111,3 +114,4 @@ export const passTurn = function(gameState: GameState): boolean {
   }
   return true;
 };
+

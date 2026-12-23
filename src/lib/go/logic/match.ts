@@ -1,19 +1,19 @@
 import type Match from '#lib/go/interfaces/Match';
+import type PlayerStat from '#lib/go/interfaces/PlayerStat';
 
 import {
-  gameOver as gameStateGameOver,
-  winner as gameStateWinner,
   move,
   pass,
-  playerScore as gameStatePlayerScore
+  playerScore as gameStatePlayerScore,
+  winner as gameStateWinner
 } from '#lib/go/logic/gameState';
+
 import {
   getMoveResult,
   winnerMessage
 } from '#lib/go/logic/moveResult';
-import {
-  getPassResult
-} from '#lib/go/logic/passResult';
+
+import { getPassResult } from '#lib/go/logic/passResult';
 
 export const winner = function(match: Match): number | null {
   let playerResigned = match.players.filter(function(p) { return p.resigned; }).length > 0;
@@ -37,7 +37,7 @@ export const gameOver = function(match: Match): boolean {
 };
 
 export const canPass = function(match: Match, playerNumber: number): boolean {
-  let playerStat = match.gameState.playerStats.find(function(ps) { return ps.playerNumber === playerNumber; });
+  let playerStat = match.gameState.playerStats.find(function(ps: PlayerStat) { return ps.playerNumber === playerNumber; });
   if (playerStat !== undefined) {
     return !playerStat.passed;
   } else {
@@ -64,7 +64,7 @@ export const touchPoint = function(match: Match, playerNumber: number, pointId: 
       notify(match, result.message);
       return false;
   }
-}
+};
 
 export const touchPass = function(match: Match, playerNumber: number): boolean {
   clearLastAction(match);
@@ -85,25 +85,25 @@ export const touchPass = function(match: Match, playerNumber: number): boolean {
       notify(match, result.message);
       return false;
   }
-}
+};
 
 export const clearLastAction = function(match: Match): boolean {
   match.lastAction = null;
   return true;
-}
+};
 
 export const notify = function(match: Match, message: string): boolean {
   match.notification = message;
   return true;
-}
+};
 
 export const addMoveToLastAction = function(match: Match, pointId: string): boolean {
   match.lastAction = { kind: 'move', data: { pointId: pointId } };
   return true;
-}
+};
 
 export const addPassToLastAction = function(match: Match): boolean {
   match.lastAction = { kind: 'pass', data: null };
   return true;
-}
+};
 

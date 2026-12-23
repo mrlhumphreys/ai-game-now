@@ -1,4 +1,4 @@
-import type Point from '$lib/xiangqi/interfaces/Point';
+import type Point from '#lib/xiangqi/interfaces/Point';
 
 export const add = function(a: Point, b: Point): Point {
   return {
@@ -6,3 +6,4 @@ export const add = function(a: Point, b: Point): Point {
     y: a.y + b.y
   };
 };
+

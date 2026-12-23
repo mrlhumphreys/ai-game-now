@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import ShogiMatch from '#lib/shogi/Match.svelte';
 </script>
 
@@ -32,3 +32,4 @@
     @include responsive-full-width.styles;
   }
 </style>
+
