@@ -35,27 +35,27 @@ describe('winner', () => {
 describe('touchSquare', () => {
   it('clears last action', () => {
     let match = lastActionMatch();
-    touchSquare(match, 1, 11);
+    touchSquare(match, 1, 40);
     expect(match.lastAction).toBe(null);
   });
 
   it('notifies with a message', () => {
     let match = lastActionMatch();
-    touchSquare(match, 1, 11);
+    touchSquare(match, 1, 40);
     expect(match.notification).toEqual('Move is invalid.');
   });
 
   describe('when move is invalid', () => {
     it('must clears move', () => {
       let match = firstLegIncompleteMatch();
-      touchSquare(match, 1, 15);
+      touchSquare(match, 1, 36);
       expect(match.currentMoveFromId).toBe(null);
       expect(match.currentMoveToIds).toEqual([]);
     });
 
     it('must deselects squares', () => {
       let match = firstLegIncompleteMatch();
-      touchSquare(match, 1, 15);
+      touchSquare(match, 1, 36);
       match.gameState.squares.forEach((s) => {
         if (s.piece !== null) {
           expect(s.piece.selected).toBe(false);
@@ -65,7 +65,7 @@ describe('touchSquare', () => {
 
     it('must notify with a message', () => {
       let match = firstLegIncompleteMatch();
-      touchSquare(match, 1, 15);
+      touchSquare(match, 1, 36);
       expect(match.notification).toEqual('Move is invalid.');
     });
   });
@@ -73,7 +73,7 @@ describe('touchSquare', () => {
   describe('when move is incomplete', () => {
     it('must mark the square', () => {
       let match = firstLegIncompleteMatch();
-      let touchedSquareId = 23; 
+      let touchedSquareId = 28; 
       touchSquare(match, 1, touchedSquareId);
       let square = match.gameState.squares.find((s) => {
         return s.id === touchedSquareId;
@@ -88,14 +88,14 @@ describe('touchSquare', () => {
 
     it('must add to to current move', () => {
       let match = firstLegIncompleteMatch();
-      let touchedSquareId = 23; 
+      let touchedSquareId = 28; 
       touchSquare(match, 1, touchedSquareId);
       expect(match.currentMoveToIds).toEqual([touchedSquareId]);
     });
 
     it('must notify with a message', () => {
       let match = firstLegIncompleteMatch();
-      let touchedSquareId = 23; 
+      let touchedSquareId = 28; 
       touchSquare(match, 1, touchedSquareId);
       expect(match.notification).toEqual('Piece can still jump.');
     });
@@ -104,8 +104,8 @@ describe('touchSquare', () => {
   describe('when move is complete', () => {
     it('must move the piece', () => {
       let match = firstLegCompleteMatch();
-      let fromId = 14;
-      let touchedSquareId = 34; 
+      let fromId = 37;
+      let touchedSquareId = 17; 
       let piece = { id: 13, king: false, playerNumber: 1, selected: false };
 
       touchSquare(match, 1, touchedSquareId);
@@ -131,10 +131,10 @@ describe('touchSquare', () => {
 
     it('must add move details to last action', () => {
       let match = firstLegCompleteMatch();
-      let fromId = 14;
-      let captureIds = [19, 29];
-      let toIds = [23, 34];
-      let touchedSquareId = 34; 
+      let fromId = 37;
+      let captureIds = [32, 22];
+      let toIds = [28, 17];
+      let touchedSquareId = 17; 
       touchSquare(match, 1, touchedSquareId);
       let expected = {
         kind: 'move',
@@ -149,7 +149,7 @@ describe('touchSquare', () => {
 
     it('must clear current move', () => {
       let match = firstLegCompleteMatch();
-      let touchedSquareId = 34; 
+      let touchedSquareId = 17; 
       touchSquare(match, 1, touchedSquareId);
       expect(match.currentMoveFromId).toBe(null);
       expect(match.currentMoveToIds).toEqual([]);
@@ -157,7 +157,7 @@ describe('touchSquare', () => {
 
     it('must notify with message', () => {
       let match = firstLegCompleteMatch();
-      let touchedSquareId = 34; 
+      let touchedSquareId = 17; 
       touchSquare(match, 1, touchedSquareId);
       expect(match.notification).toBe('Computer to move.');
     });
@@ -166,7 +166,7 @@ describe('touchSquare', () => {
   describe('when move is possible', () => {
     it('must select the square', () => {
       let match = defaultMatch();
-      let touchedSquareId = 18;
+      let touchedSquareId = 33;
       touchSquare(match, 1, touchedSquareId);
       let square = match.gameState.squares.find((s) => {
         return s.id === touchedSquareId;
@@ -180,7 +180,7 @@ describe('touchSquare', () => {
 
     it('must add from to current move', () => {
       let match = defaultMatch();
-      let touchedSquareId = 18;
+      let touchedSquareId = 33;
       touchSquare(match, 1, touchedSquareId);
       expect(match.currentMoveFromId).toEqual(touchedSquareId);
     });
@@ -190,14 +190,14 @@ describe('touchSquare', () => {
     // empty square case
     it('must clear move', () => {
       let match = defaultMatch();
-      let touchedSquareId = 21;
+      let touchedSquareId = 30;
       touchSquare(match, 1, touchedSquareId);
       expect(match.currentMoveFromId).toBe(null);
     });
 
     it('must notify with a message', () => {
       let match = defaultMatch();
-      let touchedSquareId = 21;
+      let touchedSquareId = 30;
       touchSquare(match, 1, touchedSquareId);
       expect(match.notification).toEqual('That square is empty.');
     });
@@ -207,7 +207,7 @@ describe('touchSquare', () => {
 describe('addFromToCurrentMove', () => {
   it('must add from to current move', () => {
     let match = defaultMatch();
-    let squareId = 18;
+    let squareId = 33;
     addFromToCurrentMove(match, squareId);
     expect(match.currentMoveFromId).toEqual(squareId);
   });
@@ -216,7 +216,7 @@ describe('addFromToCurrentMove', () => {
 describe('addToToCurrentMove', () => {
   it('must add to to current move', () => {
     let match = firstLegIncompleteMatch();
-    let squareId = 23;
+    let squareId = 28;
     addToToCurrentMove(match, squareId);
     expect(match.currentMoveToIds).toEqual([squareId]);
   });
@@ -225,7 +225,7 @@ describe('addToToCurrentMove', () => {
 describe('addCaptureToCurrentMove', () => {
   it('must add capture to current move', () => {
     let match = firstLegIncompleteMatch();
-    let squareId = 19;
+    let squareId = 32;
     addCaptureToCurrentMove(match, squareId);
     expect(match.currentMoveCaptureIds).toEqual([squareId]);
   });
@@ -235,18 +235,18 @@ describe('findCaptureId', () => {
   describe('when first leg', () => {
     it('finds the capture square between from and the touched square', () => {
       let match = firstLegIncompleteMatch();
-      let touchedSquareId = 23;
+      let touchedSquareId = 28;
       let result = findCaptureId(match, touchedSquareId);
-      expect(result).toEqual(19);
+      expect(result).toEqual(32);
     });
   });
 
   describe('when not first leg', () => {
     it('finds the capture square between the last to and the touched square', () => {
       let match = firstLegCompleteMatch();
-      let touchedSquareId = 34;
+      let touchedSquareId = 17;
       let result = findCaptureId(match, touchedSquareId);
-      expect(result).toEqual(29);
+      expect(result).toEqual(22);
     });
   });
 });
@@ -280,9 +280,9 @@ describe('notify', () => {
 describe('addMoveToLastAction', () => {
   it('adds a last action with move details', () => {
     let match = firstLegCompleteMatch();
-    let fromId = 14;
-    let captureIds = [19, 29];
-    let toIds = [23, 34];
+    let fromId = 37;
+    let captureIds = [32, 22];
+    let toIds = [28, 17];
     let expected = {
       kind: 'move',
       data: {

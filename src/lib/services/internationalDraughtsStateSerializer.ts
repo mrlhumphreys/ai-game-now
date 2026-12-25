@@ -28,7 +28,7 @@ const internationalDraughtsStateSerializer = function(state: GameState) {
     }
   }).join(',');
 
-  return `${player}:W${playerOnePieces}:B${playerTwoPieces}`;
+  return `${player}:B${playerTwoPieces}:W${playerOnePieces}`;
 }
 
 export default internationalDraughtsStateSerializer

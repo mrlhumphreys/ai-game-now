@@ -30,7 +30,7 @@ import {
 describe('selectedSquare', () => {
   it('returns a square if it is selected', () => {
     let result = selectedSquare(selectedGameState()); 
-    let expected = { id: 19, x: 3, y: 6, marked: false, piece: { id: 18, king: false, playerNumber: 1, selected: true} };
+    let expected = { id: 32, x: 3, y: 6, marked: false, piece: { id: 18, king: false, playerNumber: 1, selected: true} };
     expect(result).toEqual(expected);
   });
 
@@ -77,10 +77,10 @@ describe('findSquareById', () => {
 
 describe('filterSquareByIds', () => {
   it('must return square if id matches', () => {
-    let result = filterSquaresByIds(defaultGameState(), [1, 2]);
+    let result = filterSquaresByIds(defaultGameState(), [50, 49]);
     let expected = [
-      { id: 1, x: 8, y: 9, marked: false, piece: { id: 0, king: false, playerNumber: 1, selected: false} },
-      { id: 2, x: 6, y: 9, marked: false, piece: { id: 1, king: false, playerNumber: 1, selected: false} }
+      { id: 50, x: 8, y: 9, marked: false, piece: { id: 0, king: false, playerNumber: 1, selected: false} },
+      { id: 49, x: 6, y: 9, marked: false, piece: { id: 1, king: false, playerNumber: 1, selected: false} }
     ];
     expect(result).toEqual(expected);
   });
@@ -93,18 +93,18 @@ describe('filterSquareByIds', () => {
 
 describe('findCaptureSquare', () => {
   it('returns square occupied by opponent between from and to', () => {
-    let result = findCaptureSquare(jumpGameState(), 23, 34);
-    let expected = { id: 29, x: 3, y: 4, marked: false, piece: { id: 23, king: false, playerNumber: 2, selected: false} };
+    let result = findCaptureSquare(jumpGameState(), 28, 17);
+    let expected = { id: 22, x: 3, y: 4, marked: false, piece: { id: 23, king: false, playerNumber: 2, selected: false} };
     expect(result).toEqual(expected);
   });
 
   it('returns undefined if multiple occupied by opponent between from and to', () => {
-    let result = findCaptureSquare(longJumpGameState(), 20, 33);
+    let result = findCaptureSquare(longJumpGameState(), 31, 18);
     expect(result).toBe(undefined);
   });
 
   it('returns undefined if no squares between from and to', () => {
-    let result = findCaptureSquare(longJumpGameState(), 16, 27);
+    let result = findCaptureSquare(longJumpGameState(), 35, 24);
     let expected = undefined;
     expect(result).toEqual(expected);
   });
@@ -171,10 +171,10 @@ describe('deselectSquares', () => {
 describe('markSquare', () => {
   it('must mark the square if the id matches', () => {
     let gameState = defaultGameState();
-    let result = markSquare(gameState, 13);
+    let result = markSquare(gameState, 38);
     expect(result).toBe(true);
     let square = gameState.squares.find(function(s: Square) {
-      return s.id === 13;
+      return s.id === 38;
     });
     if (square !== undefined) {
       expect(square.marked).toBe(true);
@@ -207,8 +207,8 @@ describe('unmarkSquare', () => {
 describe('move', () => {
   it('moves the piece', () => {
     let gameState = selectedGameState();
-    let fromId = 19;
-    let toIds = [24];
+    let fromId = 32;
+    let toIds = [27];
     let captureIds: Array<number> = [];
     let result = move(gameState, fromId, toIds, captureIds);
     expect(result).toBe(true);
@@ -234,8 +234,8 @@ describe('move', () => {
 
   it('deselects squares', () => {
     let gameState = selectedGameState();
-    let fromId = 19;
-    let toIds = [24];
+    let fromId = 32;
+    let toIds = [27];
     let captureIds: Array<number> = [];
     move(gameState, fromId, toIds, captureIds);
 
@@ -248,8 +248,8 @@ describe('move', () => {
 
   it('passes the turn', () => {
     let gameState = selectedGameState();
-    let fromId = 19;
-    let toIds = [24];
+    let fromId = 32;
+    let toIds = [27];
     let captureIds: Array<number> = [];
     move(gameState, fromId, toIds, captureIds);
 
@@ -258,9 +258,9 @@ describe('move', () => {
 
   it('unmarks squares', () => {
     let gameState = doubleJumpLastLegGameState();
-    let fromId = 13;
-    let toIds = [22, 33];
-    let captureIds: Array<number> = [18, 28];
+    let fromId = 38;
+    let toIds = [29, 18];
+    let captureIds: Array<number> = [33, 23];
     let result = move(gameState, fromId, toIds, captureIds);
     expect(result).toBe(true);
     gameState.squares.forEach(function(s: Square) {
@@ -272,8 +272,8 @@ describe('move', () => {
 describe('movePieces', () => {
   it('moves a piece', () => {
     let gameState = defaultGameState();
-    let fromId = 18;
-    let toIds = [23];
+    let fromId = 33;
+    let toIds = [28];
     let captureIds: Array<number> = [];
     let result = movePieces(gameState, fromId, toIds, captureIds); 
     expect(result).toBe(true);
@@ -299,9 +299,9 @@ describe('movePieces', () => {
 
   it('captures a piece', () => {
     let gameState = jumpGameState();
-    let fromId = 23;
-    let toIds = [34];
-    let captureIds = [29]; 
+    let fromId = 28;
+    let toIds = [17];
+    let captureIds = [22]; 
     let result = movePieces(gameState, fromId, toIds, captureIds); 
     expect(result).toBe(true);
 
@@ -335,9 +335,9 @@ describe('movePieces', () => {
 
   it('double jumps and captures two pieces', () => {
     let gameState = doubleJumpLastLegGameState();
-    let fromId = 13;
-    let toIds = [22, 33];
-    let captureIds = [18, 28];
+    let fromId = 38;
+    let toIds = [29, 18];
+    let captureIds = [33, 23];
     let result = movePieces(gameState, fromId, toIds, captureIds); 
     expect(result).toBe(true);
 
@@ -380,8 +380,8 @@ describe('movePieces', () => {
 
   it('promotes', () => {
     let gameState = promoteGameState();
-    let fromId = 42;
-    let toIds = [47];
+    let fromId = 9;
+    let toIds = [4];
     let captureIds: Array<number> = [];
     let result = movePieces(gameState, fromId, toIds, captureIds); 
     expect(result).toBe(true);

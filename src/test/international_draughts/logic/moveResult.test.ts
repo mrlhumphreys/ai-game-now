@@ -34,15 +34,12 @@ import {
   nextTurnMessage,
   winnerMessage
 } from '#lib/international_draughts/logic/moveResult';
-import {
-  possibleJumps,
-} from '#lib/international_draughts/logic/square';
 
 describe('getMoveResult', () => {
   it('must return game over result if game is over', () => {
     let match = winnerMatch();
     let playerNumber = 1;
-    let touchedSquareId = 11;
+    let touchedSquareId = 40;
     let result = getMoveResult(match, playerNumber, touchedSquareId);
     let expected = { name: 'GameOver', message: 'Game is over.' };
     expect(result).toEqual(expected);
@@ -51,7 +48,7 @@ describe('getMoveResult', () => {
   it('must return not players turn result if it is not the players turn', () => {
     let match = defaultMatch();
     let playerNumber = 2;
-    let touchedSquareId = 11;
+    let touchedSquareId = 40;
     let result = getMoveResult(match, playerNumber, touchedSquareId);
     let expected = { name: 'NotPlayersTurn', message: 'It is not your turn.' };
     expect(result).toEqual(expected);
@@ -62,7 +59,7 @@ describe('getMoveResult', () => {
       it('must return a move complete result if the move is complete', () => {
         let match = selectedMatch();
         let playerNumber = 1;
-        let touchedSquareId = 23;
+        let touchedSquareId = 28;
         let result = getMoveResult(match, playerNumber, touchedSquareId);
         let expected = { name: 'MoveComplete', message: 'Computer to move.' };
         expect(result).toEqual(expected);
@@ -71,7 +68,7 @@ describe('getMoveResult', () => {
       it('must return a move incomplete result if the move is incomplete', () => {
         let match = firstLegIncompleteMatch();
         let playerNumber = 1;
-        let touchedSquareId = 23;
+        let touchedSquareId = 28;
         let result = getMoveResult(match, playerNumber, touchedSquareId);
         let expected = { name: 'MoveIncomplete', message: 'Piece can still jump.' };
         expect(result).toEqual(expected);
@@ -82,7 +79,7 @@ describe('getMoveResult', () => {
       it('must return a move invalid result', () => {
         let match = selectedMatch();
         let playerNumber = 1;
-        let touchedSquareId = 21;
+        let touchedSquareId = 30;
         let result = getMoveResult(match, playerNumber, touchedSquareId);
         let expected = { name: 'MoveInvalid', message: 'Move is invalid.' };
         expect(result).toEqual(expected);
@@ -94,7 +91,7 @@ describe('getMoveResult', () => {
     it('must return an empty square result if the touched square is empty', () => {
       let match = defaultMatch();
       let playerNumber = 1;
-      let touchedSquareId = 21;
+      let touchedSquareId = 30;
       let result = getMoveResult(match, playerNumber, touchedSquareId);
       let expected = { name: 'EmptySquare', message: 'That square is empty.' };
       expect(result).toEqual(expected);
@@ -103,7 +100,7 @@ describe('getMoveResult', () => {
     it('must return a not players piece result if the touched square has a piece not owned by the player', () => {
       let match = defaultMatch();
       let playerNumber = 1;
-      let touchedSquareId = 34;
+      let touchedSquareId = 17;
       let result = getMoveResult(match, playerNumber, touchedSquareId);
       let expected = { name: 'NotPlayersPiece', message: 'That piece is not yours.' };
       expect(result).toEqual(expected);
@@ -112,7 +109,7 @@ describe('getMoveResult', () => {
     it('must return a move possible result if the piece can move', () => {
       let match = defaultMatch();
       let playerNumber = 1;
-      let touchedSquareId = 18;
+      let touchedSquareId = 33;
       let result = getMoveResult(match, playerNumber, touchedSquareId);
       let expected = { name: 'MovePossible', message: '' };
       expect(result).toEqual(expected);
@@ -121,7 +118,7 @@ describe('getMoveResult', () => {
     it('must return a move impossible result if the piece cannot move', () => {
       let match = defaultMatch();
       let playerNumber = 1;
-      let touchedSquareId = 13;
+      let touchedSquareId = 38;
       let result = getMoveResult(match, playerNumber, touchedSquareId);
       let expected = { name: 'MoveImpossible', message: 'That piece cannot move.' };
       expect(result).toEqual(expected);
@@ -173,44 +170,44 @@ describe('isSquareSelected', () => {
 describe('getTouchedSquare', () => {
   it('must return the square matching the touchedSquareId', () => {
     let match = defaultMatch();
-    let expected = { id: 18, x: 5, y: 6, marked: false, piece: { id: 17, king: false, playerNumber: 1, selected: false} };
-    expect(getTouchedSquare(match, 18)).toEqual(expected);
+    let expected = { id: 33, x: 5, y: 6, marked: false, piece: { id: 17, king: false, playerNumber: 1, selected: false} };
+    expect(getTouchedSquare(match, 33)).toEqual(expected);
   });
 });
 
 describe('movePossible', () => {
   it('must return true if square is selectable', () => {
     let match = defaultMatch();
-    expect(movePossible(match, 18)).toBe(true);
+    expect(movePossible(match, 33)).toBe(true);
   });
 
   it('must return false if square is not selectable', () => {
     let match = defaultMatch();
-    expect(movePossible(match, 13)).toBe(false);
+    expect(movePossible(match, 38)).toBe(false);
   });
 });
 
 describe('notPlayersPiece', () => {
   it('must return true if its not players piece', () => {
     let match = defaultMatch();
-    expect(notPlayersPiece(match, 1, 33)).toBe(true); 
+    expect(notPlayersPiece(match, 1, 18)).toBe(true); 
   });
 
   it('must return false if it is the players piece', () => {
     let match = defaultMatch();
-    expect(notPlayersPiece(match, 1, 18)).toBe(false); 
+    expect(notPlayersPiece(match, 1, 33)).toBe(false); 
   });
 });
 
 describe('emptySquare', () => {
   it('must return true if the square is empty', () => {
     let match = defaultMatch();
-    expect(emptySquare(match, 21)).toBe(true);
+    expect(emptySquare(match, 30)).toBe(true);
   });
 
   it('must return false if the square is not empty', () => {
     let match = defaultMatch();
-    expect(emptySquare(match, 18)).toBe(false);
+    expect(emptySquare(match, 33)).toBe(false);
   });
 });
 
@@ -218,40 +215,21 @@ describe('moveComplete', () => {
   describe('when flying king', () => {
     it('returns true if double jumping and there are no more captures', () => {
       let match = firstLegCompleteFlyingKingMatch();
-      let touchedSquareId = 8;
+      let touchedSquareId = 43;
       let result = moveComplete(match, touchedSquareId);
       expect(result).toBe(true);
     });
 
     it('returns true if triple jumping and there are no more captures', () => {
       let match = thirdLegCompleteFlyingKingMatch();
-      let touchedSquareId = 16;
+      let touchedSquareId = 35;
       let result = moveComplete(match, touchedSquareId);
       expect(result).toBe(true);
     });
 
     it('returns false if triple jumping and there are more captures', () => {
       let match = thirdLegIncompleteFlyingKingMatch();
-      let touchedSquareId = 43;
-
-      // let fromSquare = getFrom(match);
-      // let touchedSquare = getTouchedSquare(match, touchedSquareId);
-      // let toSquares = getTos(match);
-
-      // if (touchedSquare !== undefined) {
-      //   let legs = getLegsWithCaptures(match, fromSquare, toSquares, touchedSquare);
-      //   let firstLeg = legs[0];
-      //   let lastLeg = legs[legs.length - 1];
-      //   if (firstLeg !== undefined && lastLeg !== undefined) {
-      //     let lastTo = lastLeg.to; 
-      //     let firstFrom = firstLeg.from;
-      //     if (firstFrom.piece !== null) {
-      //       let jumps = possibleJumps(lastTo, firstFrom.piece, match.gameState.squares);
-      //       console.log(legs);
-      //       console.log(jumps);
-      //     }
-      //   }
-      // }
+      let touchedSquareId = 8;
 
       let result = moveComplete(match, touchedSquareId);
       expect(result).toBe(false);
@@ -259,21 +237,21 @@ describe('moveComplete', () => {
 
     it('returns true if first leg jumps without capture', () => {
       let match = flyingKingMatch();
-      let touchedSquareId = 23;
+      let touchedSquareId = 28;
       let result = moveComplete(match, touchedSquareId);
       expect(result).toBe(true);
     });
 
     it('returns false if second leg jumps without capture', () => {
       let match = firstLegCompleteFlyingKingMatch();
-      let touchedSquareId = 15;
+      let touchedSquareId = 36;
       let result = moveComplete(match, touchedSquareId);
       expect(result).toBe(false);
     });
 
     it('returns true for single jump', () => {
       let match = flyingKingCaptureMatch();
-      let touchedSquareId = 28;
+      let touchedSquareId = 23;
       let result = moveComplete(match, touchedSquareId);
       expect(result).toBe(true);
     });
@@ -282,21 +260,21 @@ describe('moveComplete', () => {
   describe('when non king', () => {
     it('returns true if just moving', () => {
       let match = selectedMatch();
-      let touchedSquareId = 23;
+      let touchedSquareId = 28;
       let result = moveComplete(match, touchedSquareId);
       expect(result).toBe(true);
     });
 
     it('returns true if jumping multiple and there are no more captures', () => {
       let match = firstLegCompleteMatch();
-      let touchedSquareId = 34;
+      let touchedSquareId = 17;
       let result = moveComplete(match, touchedSquareId);
       expect(result).toBe(true);
     });
 
     it('returns false if jumping and ther are more captures', () => {
       let match = firstLegIncompleteMatch();
-      let touchedSquareId = 23;
+      let touchedSquareId = 28;
       let result = moveComplete(match, touchedSquareId);
       expect(result).toBe(false);
     });
@@ -306,21 +284,21 @@ describe('moveComplete', () => {
 describe('moveValid', () => {
   it('must return true if move is valid', () => {
     let match = firstLegCompleteMatch();
-    let touchedSquareId = 34;
+    let touchedSquareId = 17;
     let result = moveValid(match, touchedSquareId);
     expect(result).toBe(true);
   });
 
   it('must return true if move is valid for flying king', () => {
     let match = firstLegCompleteFlyingKingMatch();
-    let touchedSquareId = 8;
+    let touchedSquareId = 43;
     let result = moveValid(match, touchedSquareId);
     expect(result).toBe(true);
   });
 
   it('must return false if move is not valid', () => {
     let match = firstLegCompleteMatch();
-    let touchedSquareId = 32;
+    let touchedSquareId = 19;
     let result = moveValid(match, touchedSquareId);
     expect(result).toBe(false);
   });
@@ -331,7 +309,7 @@ describe('getFrom', () => {
     let match = firstLegIncompleteMatch();
     let result = getFrom(match);
     if (result !== undefined) {
-      expect(result.id).toEqual(14);
+      expect(result.id).toEqual(37);
     } else {
       expect(result).not.toBe(undefined);
     }
@@ -344,7 +322,7 @@ describe('getTos', () => {
     let match = firstLegCompleteMatch();
     let result = getTos(match)[0];
     if (result !== undefined) {
-      expect(result.id).toEqual(23);
+      expect(result.id).toEqual(28);
     } else {
       expect(result).not.toBe(undefined);
     }
@@ -356,9 +334,9 @@ describe('lastLegEnd', () => {
     let match = firstLegIncompleteMatch();
     let legs = [ 
       {
-        from: { id: 14, x: 2, y: 7, marked: false, piece: { id: 13, king: false, playerNumber: 1, selected: true} },
-        capture: { id: 19, x: 3, y: 6, marked: false, piece: { id: 20, king: false, playerNumber: 2, selected: false} },
-        to: { id: 23, x: 4, y: 5, marked: false, piece: null },
+        from: { id: 37, x: 2, y: 7, marked: false, piece: { id: 13, king: false, playerNumber: 1, selected: true} },
+        capture: { id: 32, x: 3, y: 6, marked: false, piece: { id: 20, king: false, playerNumber: 2, selected: false} },
+        to: { id: 28, x: 4, y: 5, marked: false, piece: null },
       }
     ];
     let result = lastLegEnd(match, legs);
@@ -369,14 +347,14 @@ describe('lastLegEnd', () => {
     let match = firstLegCompleteMatch();
     let legs = [
       {
-        from: { id: 14, x: 2, y: 7, marked: false, piece: { id: 13, king: false, playerNumber: 1, selected: true} },
-        capture: { id: 19, x: 3, y: 6, marked: false, piece: { id: 20, king: false, playerNumber: 2, selected: false} },
-        to: { id: 23, x: 4, y: 5, marked: true, piece: null },
+        from: { id: 37, x: 2, y: 7, marked: false, piece: { id: 13, king: false, playerNumber: 1, selected: true} },
+        capture: { id: 32, x: 3, y: 6, marked: false, piece: { id: 20, king: false, playerNumber: 2, selected: false} },
+        to: { id: 28, x: 4, y: 5, marked: true, piece: null },
       },
       {
-        from: { id: 23, x: 4, y: 5, marked: true, piece: null },
-        capture: { id: 29, x: 3, y: 4, marked: false, piece: { id: 21, king: false, playerNumber: 2, selected: false} },
-        to: { id: 34, x: 2, y: 3, marked: false, piece: null },
+        from: { id: 28, x: 4, y: 5, marked: true, piece: null },
+        capture: { id: 22, x: 3, y: 4, marked: false, piece: { id: 21, king: false, playerNumber: 2, selected: false} },
+        to: { id: 17, x: 2, y: 3, marked: false, piece: null },
       }
     ];
     let result = lastLegEnd(match, legs);
@@ -387,9 +365,9 @@ describe('lastLegEnd', () => {
     let match = flyingKingCaptureMatch();
     let legs = [
       {
-        from: { id: 11, x: 8, y: 7, marked: false, piece: { id: 11, king: true, playerNumber: 1, selected: true } },
-        capture: { id: 22, x: 6, y: 5, marked: false, piece: { id: 21, king: false, playerNumber: 2, selected: false } },
-        to: { id: 28, x: 5, y: 4, marked: false, piece: null }
+        from: { id: 40, x: 8, y: 7, marked: false, piece: { id: 11, king: true, playerNumber: 1, selected: true } },
+        capture: { id: 29, x: 6, y: 5, marked: false, piece: { id: 21, king: false, playerNumber: 2, selected: false } },
+        to: { id: 23, x: 5, y: 4, marked: false, piece: null }
       }
     ];
     let result = lastLegEnd(match, legs);
@@ -400,14 +378,14 @@ describe('lastLegEnd', () => {
     let match = firstLegCompleteFlyingKingMatch();
     let legs = [
       {
-        from: { id: 38, x: 5, y: 2, marked: false, piece: { id: 0, king: true, playerNumber: 1, selected: true } },
-        capture: { id: 29, x: 3, y: 4, marked: false, piece: { id: 39, king: false, playerNumber: 2, selected: false } },
-        to: { id: 24, x: 2, y: 5, marked: true, piece: null }
+        from: { id: 13, x: 5, y: 2, marked: false, piece: { id: 0, king: true, playerNumber: 1, selected: true } },
+        capture: { id: 22, x: 3, y: 4, marked: false, piece: { id: 39, king: false, playerNumber: 2, selected: false } },
+        to: { id: 27, x: 2, y: 5, marked: true, piece: null }
       },
       {
-        from: { id: 24, x: 2, y: 5, marked: true, piece: null },
-        capture: { id: 13, x: 4, y: 7, marked: false, piece: { id: 38, king: false, playerNumber: 2, selected: false } },
-        to: { id: 8, x: 5, y: 8, marked: false, piece: null }
+        from: { id: 27, x: 2, y: 5, marked: true, piece: null },
+        capture: { id: 38, x: 4, y: 7, marked: false, piece: { id: 38, king: false, playerNumber: 2, selected: false } },
+        to: { id: 43, x: 5, y: 8, marked: false, piece: null }
       }
     ];
     let result = lastLegEnd(match, legs);
@@ -419,19 +397,19 @@ describe('getLegswithCaptures', () => {
   describe('when double jump complete', () => {
     it('returns legs with from, capture and to', () => {
       let match = firstLegCompleteFlyingKingMatch();
-      let fromSquare = { id: 38, x: 5, y: 2, marked: false, piece: { id: 0, king: true, playerNumber: 1, selected: true } };
-      let toSquares = [ { id: 24, x: 2, y: 5, marked: true, piece: null } ];
-      let touchedSquare = { id: 8, x: 5, y: 8, marked: false, piece: null };
+      let fromSquare = { id: 13, x: 5, y: 2, marked: false, piece: { id: 0, king: true, playerNumber: 1, selected: true } };
+      let toSquares = [ { id: 27, x: 2, y: 5, marked: true, piece: null } ];
+      let touchedSquare = { id: 43, x: 5, y: 8, marked: false, piece: null };
 
       let expected = [
         { 
-          from: { id: 38, x: 5, y: 2, marked: false, piece: { id: 0, king: true, playerNumber: 1, selected: true } },
-          capture: { id: 29, x: 3, y: 4, marked: false, piece: { id: 39, king: false, playerNumber: 2, selected: false } },
-          to: { id: 24, x: 2, y: 5, marked: true, piece: null }
+          from: { id: 13, x: 5, y: 2, marked: false, piece: { id: 0, king: true, playerNumber: 1, selected: true } },
+          capture: { id: 22, x: 3, y: 4, marked: false, piece: { id: 39, king: false, playerNumber: 2, selected: false } },
+          to: { id: 27, x: 2, y: 5, marked: true, piece: null }
         }, { 
-          from: { id: 24, x: 2, y: 5, marked: true, piece: null },
-          capture: { id: 13, x: 4, y: 7, marked: false, piece: { id: 38, king: false, playerNumber: 2, selected: false } },
-          to: { id: 8, x: 5, y: 8, marked: false, piece: null }
+          from: { id: 27, x: 2, y: 5, marked: true, piece: null },
+          capture: { id: 38, x: 4, y: 7, marked: false, piece: { id: 38, king: false, playerNumber: 2, selected: false } },
+          to: { id: 43, x: 5, y: 8, marked: false, piece: null }
         } 
       ];
       let result = getLegsWithCaptures(match, fromSquare, toSquares, touchedSquare);
@@ -442,15 +420,15 @@ describe('getLegswithCaptures', () => {
   describe('when double jump incomplete', () => {
     it('returns the completed legs with from, capture and to', () => {
       let match = firstLegIncompleteMatch();
-      let fromSquare = { id: 14, x: 2, y: 7, marked: false, piece: { id: 13, king: false, playerNumber: 1, selected: true } };
+      let fromSquare = { id: 37, x: 2, y: 7, marked: false, piece: { id: 13, king: false, playerNumber: 1, selected: true } };
       let toSquares: Array<Square> = [];
-      let touchedSquare = { id: 23, x: 4, y: 5, marked: false, piece: null };
+      let touchedSquare = { id: 28, x: 4, y: 5, marked: false, piece: null };
 
       let expected = [
         { 
-          from: { id: 14, x: 2, y: 7, marked: false, piece: { id: 13, king: false, playerNumber: 1, selected: true } },
-          capture: { id: 19, x: 3, y: 6, marked: false, piece: { id: 20, king: false, playerNumber: 2, selected: false } },
-          to: { id: 23, x: 4, y: 5, marked: false, piece: null }
+          from: { id: 37, x: 2, y: 7, marked: false, piece: { id: 13, king: false, playerNumber: 1, selected: true } },
+          capture: { id: 32, x: 3, y: 6, marked: false, piece: { id: 20, king: false, playerNumber: 2, selected: false } },
+          to: { id: 28, x: 4, y: 5, marked: false, piece: null }
         } 
       ];
 
@@ -464,7 +442,7 @@ describe('getLegswithCaptures', () => {
       let match = defaultMatch();
       let fromSquare = undefined;
       let toSquares: Array<Square> = [];
-      let touchedSquare = { id: 19, x: 3, y: 6, marked: false, piece: { id: 18, king: false, playerNumber: 1, selected: false } };
+      let touchedSquare = { id: 32, x: 3, y: 6, marked: false, piece: { id: 18, king: false, playerNumber: 1, selected: false } };
 
       let expected: Array<Leg> = [ ];
 
@@ -476,15 +454,15 @@ describe('getLegswithCaptures', () => {
   describe('when single move without capture', () => {
     it('returns a leg without capture', () => {
       let match = selectedMatch();
-      let fromSquare = { id: 19, x: 3, y: 6, marked: false, piece: { id: 18, king: false, playerNumber: 1, selected: true } };
+      let fromSquare = { id: 32, x: 3, y: 6, marked: false, piece: { id: 18, king: false, playerNumber: 1, selected: true } };
       let toSquares: Array<Square> = [];
-      let touchedSquare = { id: 23, x: 4, y: 5, marked: false, piece: null };
+      let touchedSquare = { id: 28, x: 4, y: 5, marked: false, piece: null };
 
       let expected = [
         { 
-          from: { id: 19, x: 3, y: 6, marked: false, piece: { id: 18, king: false, playerNumber: 1, selected: true } },
+          from: { id: 32, x: 3, y: 6, marked: false, piece: { id: 18, king: false, playerNumber: 1, selected: true } },
           capture: undefined,
-          to: { id: 23, x: 4, y: 5, marked: false, piece: null }
+          to: { id: 28, x: 4, y: 5, marked: false, piece: null }
         } 
       ];
 
@@ -498,7 +476,7 @@ describe('getLegswithCaptures', () => {
       let match = defaultMatch();
       let fromSquare = undefined;
       let toSquares: Array<Square> = [];
-      let touchedSquare = { id: 19, x: 3, y: 6, marked: false, piece: { id: 18, king: false, playerNumber: 1, selected: false} };
+      let touchedSquare = { id: 32, x: 3, y: 6, marked: false, piece: { id: 18, king: false, playerNumber: 1, selected: false} };
 
       let expected: Array<Leg> = [ ];
 
@@ -511,13 +489,13 @@ describe('getLegswithCaptures', () => {
 describe('lastLeg', () => {
   it('must return the last 2 elements of legs', () => {
     let legs = [
-      { id: 14, x: 2, y: 7, marked: false, piece: { id: 13, king: false, playerNumber: 1, selected: true } },
-      { id: 23, x: 4, y: 5, marked: true, piece: null },
-      { id: 33, x: 4, y: 3, marked: false, piece: null }
+      { id: 37, x: 2, y: 7, marked: false, piece: { id: 13, king: false, playerNumber: 1, selected: true } },
+      { id: 28, x: 4, y: 5, marked: true, piece: null },
+      { id: 18, x: 4, y: 3, marked: false, piece: null }
     ];
     let expected = [
-      { id: 23, x: 4, y: 5, marked: true, piece: null },
-      { id: 33, x: 4, y: 3, marked: false, piece: null }
+      { id: 28, x: 4, y: 5, marked: true, piece: null },
+      { id: 18, x: 4, y: 3, marked: false, piece: null }
     ];
     let result = getLastLeg(legs);
     expect(result).toEqual(expected);

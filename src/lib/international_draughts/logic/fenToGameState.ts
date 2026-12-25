@@ -8,65 +8,65 @@ import type Square from '#lib/international_draughts/interfaces/Square';
 const idToCoordinate = [
   { x: -1, y: -1 },
 
-  { x: 8, y: 9 },
-  { x: 6, y: 9 },
-  { x: 4, y: 9 },
-  { x: 2, y: 9 },
-  { x: 0, y: 9 },
-
-  { x: 9, y: 8 },
-  { x: 7, y: 8 },
-  { x: 5, y: 8 },
-  { x: 3, y: 8 },
-  { x: 1, y: 8 },
-
-  { x: 8, y: 7 },
-  { x: 6, y: 7 },
-  { x: 4, y: 7 },
-  { x: 2, y: 7 },
-  { x: 0, y: 7 },
-
-  { x: 9, y: 6 },
-  { x: 7, y: 6 },
-  { x: 5, y: 6 },
-  { x: 3, y: 6 },
-  { x: 1, y: 6 },
-
-  { x: 8, y: 5 },
-  { x: 6, y: 5 },
-  { x: 4, y: 5 },
-  { x: 2, y: 5 },
-  { x: 0, y: 5 },
-
-  { x: 9, y: 4 },
-  { x: 7, y: 4 },
-  { x: 5, y: 4 },
-  { x: 3, y: 4 },
-  { x: 1, y: 4 },
-
-  { x: 8, y: 3 },
-  { x: 6, y: 3 },
-  { x: 4, y: 3 },
-  { x: 2, y: 3 },
-  { x: 0, y: 3 },
-
-  { x: 9, y: 2 },
-  { x: 7, y: 2 },
-  { x: 5, y: 2 },
-  { x: 3, y: 2 },
-  { x: 1, y: 2 },
-
-  { x: 8, y: 1 },
-  { x: 6, y: 1 },
-  { x: 4, y: 1 },
-  { x: 2, y: 1 },
-  { x: 0, y: 1 },
-
-  { x: 9, y: 0 },
-  { x: 7, y: 0 },
-  { x: 5, y: 0 },
+  { x: 1, y: 0 },
   { x: 3, y: 0 },
-  { x: 1, y: 0 }
+  { x: 5, y: 0 },
+  { x: 7, y: 0 },
+  { x: 9, y: 0 },
+
+  { x: 0, y: 1 },
+  { x: 2, y: 1 },
+  { x: 4, y: 1 },
+  { x: 6, y: 1 },
+  { x: 8, y: 1 },
+
+  { x: 1, y: 2 },
+  { x: 3, y: 2 },
+  { x: 5, y: 2 },
+  { x: 7, y: 2 },
+  { x: 9, y: 2 },
+
+  { x: 0, y: 3 },
+  { x: 2, y: 3 },
+  { x: 4, y: 3 },
+  { x: 6, y: 3 },
+  { x: 8, y: 3 },
+
+  { x: 1, y: 4 },
+  { x: 3, y: 4 },
+  { x: 5, y: 4 },
+  { x: 7, y: 4 },
+  { x: 9, y: 4 },
+
+  { x: 0, y: 5 },
+  { x: 2, y: 5 },
+  { x: 4, y: 5 },
+  { x: 6, y: 5 },
+  { x: 8, y: 5 },
+
+  { x: 1, y: 6 },
+  { x: 3, y: 6 },
+  { x: 5, y: 6 },
+  { x: 7, y: 6 },
+  { x: 9, y: 6 },
+
+  { x: 0, y: 7 },
+  { x: 2, y: 7 },
+  { x: 4, y: 7 },
+  { x: 6, y: 7 },
+  { x: 8, y: 7 },
+
+  { x: 1, y: 8 },
+  { x: 3, y: 8 },
+  { x: 5, y: 8 },
+  { x: 7, y: 8 },
+  { x: 9, y: 8 },
+
+  { x: 0, y: 9 },
+  { x: 2, y: 9 },
+  { x: 4, y: 9 },
+  { x: 6, y: 9 },
+  { x: 8, y: 9 }
 ];
 
 const fenToGameState = function(fen: string): GameState | undefined {
@@ -75,8 +75,8 @@ const fenToGameState = function(fen: string): GameState | undefined {
     return undefined;
   }
   let playerNumberPart = parts[0];
-  let playerOneParts = parts[1].split(',');
-  let playerTwoParts = parts[2].split(',');
+  let playerTwoParts = parts[1].split(',');
+  let playerOneParts = parts[2].split(',');
 
   let playerNumber = 1;
   let squares: Array<Square> = [];
@@ -92,13 +92,13 @@ const fenToGameState = function(fen: string): GameState | undefined {
       return undefined;
   }
 
-  playerOneParts.forEach(function(e: string, i: number) {
+  playerTwoParts.forEach(function(e: string, i: number) {
     let matches = e.match(/([W|B|K]*)(\d+)/);
     if (matches !== null) {
       let letter = matches[1];
-      if (matches !== null && matches[2] !== undefined) {
+      if (matches[2] !== undefined) {
         let number = parseInt(matches[2]);
-        let piece = { id: i, playerNumber: 1, king: (letter === 'K'), selected: false };
+        let piece = { id: i, playerNumber: 2, king: (letter === 'K'), selected: false };
         let coordinate = idToCoordinate[number];
         if (coordinate !== undefined) {
           let square = { id: number, x: coordinate.x, y: coordinate.y, marked: false, piece: piece };
@@ -114,13 +114,13 @@ const fenToGameState = function(fen: string): GameState | undefined {
     }
   });
 
-  playerTwoParts.forEach(function(e: string, i: number) {
+  playerOneParts.forEach(function(e: string, i: number) {
     let matches = e.match(/([W|B|K]*)(\d+)/);
     if (matches !== null) {
       let letter = matches[1];
-      if (matches[2] !== undefined) {
+      if (matches !== null && matches[2] !== undefined) {
         let number = parseInt(matches[2]);
-        let piece = { id: (i + 20), playerNumber: 2, king: (letter === 'K'), selected: false };
+        let piece = { id: (i+20), playerNumber: 1, king: (letter === 'K'), selected: false };
         let coordinate = idToCoordinate[number];
         if (coordinate !== undefined) {
           let square = { id: number, x: coordinate.x, y: coordinate.y, marked: false, piece: piece };

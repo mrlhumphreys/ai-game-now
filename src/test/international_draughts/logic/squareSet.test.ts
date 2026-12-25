@@ -31,13 +31,13 @@ import {
 
 describe('findById', () => {
   it('must return the square matching the id', () => {
-    let squareA = { id: 1, x: 1, y: 1, marked: false, piece: null }; 
-    let squareB = { id: 2, x: 2, y: 2, marked: false, piece: null }; 
+    let squareA = { id: 50, x: 1, y: 1, marked: false, piece: null }; 
+    let squareB = { id: 49, x: 2, y: 2, marked: false, piece: null }; 
     let squares = [
       squareA,
       squareB
     ];
-    expect(findById(squares, 1)).toEqual(squareA);
+    expect(findById(squares, 50)).toEqual(squareA);
   });
 });
 
@@ -45,10 +45,10 @@ describe('findCapture', () => {
   describe('when from and to are found', () => {
     describe('and none occupied by opponent', () => {
       it('returns undefined', () => {
-        let origin = { id: 18, x: 5, y: 6, marked: false, piece: { id: 1, playerNumber: 1, king: true, selected: true } };
-        let betweenUnoccupiedA = { id: 23, x: 4, y: 5, marked: false, piece: null };
-        let betweenUnoccupiedB = { id: 29, x: 3, y: 4, marked: false, piece: null };
-        let destination = { id: 34, x: 2, y: 3, marked: false, piece: null };
+        let origin = { id: 33, x: 5, y: 6, marked: false, piece: { id: 1, playerNumber: 1, king: true, selected: true } };
+        let betweenUnoccupiedA = { id: 28, x: 4, y: 5, marked: false, piece: null };
+        let betweenUnoccupiedB = { id: 22, x: 3, y: 4, marked: false, piece: null };
+        let destination = { id: 17, x: 2, y: 3, marked: false, piece: null };
         let squares = [
           origin,
           betweenUnoccupiedA,
@@ -63,10 +63,10 @@ describe('findCapture', () => {
 
     describe('and one occupied by opponent', () => {
       it('returns the occupied square', () => {
-        let origin = { id: 18, x: 5, y: 6, marked: false, piece: { id: 1, playerNumber: 1, king: true, selected: true } };
-        let betweenUnoccupied = { id: 23, x: 4, y: 5, marked: false, piece: null };
-        let betweenOccupied = { id: 29, x: 3, y: 4, marked: false, piece: { id: 1, playerNumber: 2, king: false, selected: false } };
-        let destination = { id: 34, x: 2, y: 3, marked: false, piece: null };
+        let origin = { id: 33, x: 5, y: 6, marked: false, piece: { id: 1, playerNumber: 1, king: true, selected: true } };
+        let betweenUnoccupied = { id: 28, x: 4, y: 5, marked: false, piece: null };
+        let betweenOccupied = { id: 22, x: 3, y: 4, marked: false, piece: { id: 1, playerNumber: 2, king: false, selected: false } };
+        let destination = { id: 17, x: 2, y: 3, marked: false, piece: null };
         let squares = [
           origin,
           betweenUnoccupied,
@@ -81,10 +81,10 @@ describe('findCapture', () => {
 
     describe('and many occupied by opponent', () => {
       it('returns undefined', () => {
-        let origin = { id: 18, x: 5, y: 6, marked: false, piece: { id: 1, playerNumber: 1, king: true, selected: true } };
-        let betweenOccupiedA = { id: 23, x: 4, y: 5, marked: false, piece: { id: 3, playerNumber: 2, king: false, selected: false } };
-        let betweenOccupiedB = { id: 29, x: 3, y: 4, marked: false, piece: { id: 2, playerNumber: 2, king: false, selected: false } };
-        let destination = { id: 34, x: 2, y: 3, marked: false, piece: null };
+        let origin = { id: 33, x: 5, y: 6, marked: false, piece: { id: 1, playerNumber: 1, king: true, selected: true } };
+        let betweenOccupiedA = { id: 28, x: 4, y: 5, marked: false, piece: { id: 3, playerNumber: 2, king: false, selected: false } };
+        let betweenOccupiedB = { id: 22, x: 3, y: 4, marked: false, piece: { id: 2, playerNumber: 2, king: false, selected: false } };
+        let destination = { id: 17, x: 2, y: 3, marked: false, piece: null };
         let squares = [
           origin,
           betweenOccupiedA,
@@ -100,10 +100,10 @@ describe('findCapture', () => {
 
   describe('when from or to are not found', () => {
     it('returns undefined', () => {
-      let origin = { id: 18, x: 5, y: 6, marked: false, piece: { id: 1, playerNumber: 1, king: true, selected: true } };
-      let betweenUnoccupied = { id: 23, x: 4, y: 5, marked: false, piece: null };
-      let betweenOccupied = { id: 29, x: 3, y: 4, marked: false, piece: { id: 2, playerNumber: 2, king: false, selected: false } };
-      let destination = { id: 34, x: 2, y: 3, marked: false, piece: null };
+      let origin = { id: 46, x: 5, y: 6, marked: false, piece: { id: 1, playerNumber: 1, king: true, selected: true } };
+      let betweenUnoccupied = { id: 28, x: 4, y: 5, marked: false, piece: null };
+      let betweenOccupied = { id: 22, x: 3, y: 4, marked: false, piece: { id: 2, playerNumber: 2, king: false, selected: false } };
+      let destination = { id: 17, x: 2, y: 3, marked: false, piece: null };
       let squares = [
         origin,
         betweenUnoccupied,
@@ -111,7 +111,7 @@ describe('findCapture', () => {
         destination
       ];
       
-      let result = findCapture(squares, origin.id, 13, origin.piece.playerNumber);
+      let result = findCapture(squares, origin.id, 38, origin.piece.playerNumber);
       expect(result).toEqual(undefined);
     });
   });
@@ -119,9 +119,9 @@ describe('findCapture', () => {
 
 describe('filterByIds', () => {
   it('must return squares matching the ids', () => {
-    let squareA = { id: 1, x: 1, y: 1, marked: false, piece: null }; 
-    let squareB = { id: 2, x: 2, y: 2, marked: false, piece: null }; 
-    let squareC = { id: 3, x: 3, y: 3, marked: false, piece: null }; 
+    let squareA = { id: 50, x: 1, y: 1, marked: false, piece: null }; 
+    let squareB = { id: 49, x: 2, y: 2, marked: false, piece: null }; 
+    let squareC = { id: 48, x: 3, y: 3, marked: false, piece: null }; 
     let squares = [
       squareA,
       squareB,
@@ -131,14 +131,14 @@ describe('filterByIds', () => {
       squareA,
       squareB
     ];
-    expect(filterByIds(squares, [1, 2])).toEqual(expected);
+    expect(filterByIds(squares, [50, 49])).toEqual(expected);
   });
 });
 
 describe('findByCoordinate', () => {
   it('must return the square with the same x and y coordinate', () => {
-    let squareA = { id: 1, x: 1, y: 1, marked: false, piece: null }; 
-    let squareB = { id: 2, x: 2, y: 2, marked: false, piece: null }; 
+    let squareA = { id: 50, x: 1, y: 1, marked: false, piece: null }; 
+    let squareB = { id: 49, x: 2, y: 2, marked: false, piece: null }; 
     let squares = [
       squareA,
       squareB
@@ -149,9 +149,9 @@ describe('findByCoordinate', () => {
 
 describe('selected', () => {
   it('must return only the squares with pieces that are selected', () => {
-    let squareSelected = { id: 1, x: 1, y: 1, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: true } };
-    let squareUnselected = { id: 2, x: 2, y: 2, marked: false, piece: { id: 2, playerNumber: 2, king: false, selected: false } };
-    let squareEmpty = { id: 2, x: 2, y: 2, marked: false, piece: null };
+    let squareSelected = { id: 50, x: 1, y: 1, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: true } };
+    let squareUnselected = { id: 49, x: 2, y: 2, marked: false, piece: { id: 2, playerNumber: 2, king: false, selected: false } };
+    let squareEmpty = { id: 48, x: 2, y: 2, marked: false, piece: null };
     let squares = [
       squareSelected,
       squareUnselected,
@@ -165,9 +165,9 @@ describe('selected', () => {
 
 describe('difference', () => {
   it('must return squares in A that are not in B', () => {
-    let squareA = { id: 1, x: 1, y: 1, marked: false, piece: null }; 
-    let squareAB = { id: 2, x: 2, y: 2, marked: false, piece: null }; 
-    let squareB = { id: 3, x: 3, y: 3, marked: false, piece: null }; 
+    let squareA = { id: 50, x: 1, y: 1, marked: false, piece: null }; 
+    let squareAB = { id: 49, x: 2, y: 2, marked: false, piece: null }; 
+    let squareB = { id: 48, x: 3, y: 3, marked: false, piece: null }; 
     let squaresA = [
       squareA,
       squareAB
@@ -186,9 +186,9 @@ describe('difference', () => {
 
 describe('occupiedByPlayer', () => {
   it('should return squares occupied by the player', () => {
-    let occupiedByPlayerOne = { id: 1, x: 1, y: 1, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } };
-    let occupiedByPlayerTwo = { id: 2, x: 1, y: 2, marked: false, piece: { id: 1, playerNumber: 2, king: false, selected: false } };
-    let unoccupiedByPlayer = { id: 2, x: 1, y: 2, marked: false, piece: null };
+    let occupiedByPlayerOne = { id: 50, x: 1, y: 1, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } };
+    let occupiedByPlayerTwo = { id: 49, x: 1, y: 2, marked: false, piece: { id: 1, playerNumber: 2, king: false, selected: false } };
+    let unoccupiedByPlayer = { id: 48, x: 1, y: 2, marked: false, piece: null };
     let squares = [
       occupiedByPlayerOne,
       occupiedByPlayerTwo,
@@ -204,10 +204,10 @@ describe('occupiedByPlayer', () => {
 
 describe('squaresAwayFrom', () => {
   it('must return only n squares away from origin', () => {
-    let origin = { id: 1, x: 1, y: 1, marked: false, piece: null }; 
-    let underRange = { id: 2, x: 2, y: 2, marked: false, piece: null }; 
-    let atRange = { id: 3, x: 3, y: 3, marked: false, piece: null }; 
-    let overRange = { id: 4, x: 4, y: 4, marked: false, piece: null }; 
+    let origin = { id: 50, x: 1, y: 1, marked: false, piece: null }; 
+    let underRange = { id: 49, x: 2, y: 2, marked: false, piece: null }; 
+    let atRange = { id: 48, x: 3, y: 3, marked: false, piece: null }; 
+    let overRange = { id: 47, x: 4, y: 4, marked: false, piece: null }; 
     let squares = [
       origin,
       underRange,
@@ -226,9 +226,9 @@ describe('inDirectionOf', () => {
   describe('king', () => {
     it('must return squares in all directions', () => {
       let piece = { id: 1, playerNumber: 1, king: true, selected: false };
-      let origin = { id: 1, x: 4, y: 4, marked: false, piece: piece };
-      let forwardDirection = { id: 2, x: 3, y: 3, marked: false, piece: null };
-      let backwardDirection = { id: 3, x: 5, y: 5, marked: false, piece: null };
+      let origin = { id: 50, x: 4, y: 4, marked: false, piece: piece };
+      let forwardDirection = { id: 49, x: 3, y: 3, marked: false, piece: null };
+      let backwardDirection = { id: 48, x: 5, y: 5, marked: false, piece: null };
       let squares = [
         origin,
         forwardDirection,
@@ -247,9 +247,9 @@ describe('inDirectionOf', () => {
   describe('non-king', () => {
     it('must return squares in forwards direction', () => {
       let piece = { id: 1, playerNumber: 1, king: false, selected: false };
-      let origin = { id: 1, x: 4, y: 4, marked: false, piece: piece };
-      let forwardDirection = { id: 2, x: 3, y: 3, marked: false, piece: null };
-      let backwardDirection = { id: 3, x: 5, y: 5, marked: false, piece: null };
+      let origin = { id: 50, x: 4, y: 4, marked: false, piece: piece };
+      let forwardDirection = { id: 49, x: 3, y: 3, marked: false, piece: null };
+      let backwardDirection = { id: 48, x: 5, y: 5, marked: false, piece: null };
       let squares = [
         origin,
         forwardDirection,
@@ -268,11 +268,11 @@ describe('potentialMoveDestinations', () => {
   describe('when king', () => {
     it('must return diagonal squares any distance away', () => {
       let piece = { id: 1, playerNumber: 1, king: true, selected: false };
-      let origin = { id: 1, x: 4, y: 4, marked: false, piece: piece };
+      let origin = { id: 50, x: 4, y: 4, marked: false, piece: piece };
 
-      let diagonalDistanceOne = { id: 1, x: 3, y: 3, marked: false, piece: null };
-      let diagonalDistanceTwo = { id: 1, x: 2, y: 2, marked: false, piece: null };
-      let orthogonal = { id: 1, x: 4, y: 3, marked: false, piece: null };
+      let diagonalDistanceOne = { id: 49, x: 3, y: 3, marked: false, piece: null };
+      let diagonalDistanceTwo = { id: 48, x: 2, y: 2, marked: false, piece: null };
+      let orthogonal = { id: 47, x: 4, y: 3, marked: false, piece: null };
 
       let squares = [
         origin,
@@ -294,13 +294,13 @@ describe('potentialMoveDestinations', () => {
   describe('when not king', () => {
     it('must return diagonal squares 1 square away in direction', () => {
       let piece = { id: 1, playerNumber: 1, king: false, selected: false };
-      let origin = { id: 44, x: 2, y: 1, marked: false, piece: piece };
+      let origin = { id: 7, x: 2, y: 1, marked: false, piece: piece };
 
-      let diagonalDistanceInDirectionOne = { id: 50, x: 1, y: 0, marked: false, piece: null };
-      let diagonalDistanceInDirectionTwo = { id: 49, x: 3, y: 0, marked: false, piece: null };
-      let diagonalDistanceNotInDirectionOne = { id: 40, x: 1, y: 2, marked: false, piece: null };
-      let diagonalDistanceNotInDirectionTwo = { id: 39, x: 3, y: 2, marked: false, piece: null };
-      let orthogonal = { id: 1, x: 4, y: 3, marked: false, piece: null };
+      let diagonalDistanceInDirectionOne = { id: 1, x: 1, y: 0, marked: false, piece: null };
+      let diagonalDistanceInDirectionTwo = { id: 2, x: 3, y: 0, marked: false, piece: null };
+      let diagonalDistanceNotInDirectionOne = { id: 11, x: 1, y: 2, marked: false, piece: null };
+      let diagonalDistanceNotInDirectionTwo = { id: 12, x: 3, y: 2, marked: false, piece: null };
+      let orthogonal = { id: 50, x: 4, y: 3, marked: false, piece: null };
 
       let squares = [
         origin,
@@ -326,11 +326,11 @@ describe('potentialJumpDestinations', () => {
   describe('when king', () => {
     it('must return diagonal squares any distance away', () => {
       let piece = { id: 1, playerNumber: 1, king: true, selected: false };
-      let origin = { id: 1, x: 4, y: 4, marked: false, piece: piece };
+      let origin = { id: 50, x: 4, y: 4, marked: false, piece: piece };
 
-      let diagonalDistanceOne = { id: 1, x: 3, y: 3, marked: false, piece: null };
-      let diagonalDistanceTwo = { id: 1, x: 2, y: 2, marked: false, piece: null };
-      let orthogonal = { id: 1, x: 4, y: 3, marked: false, piece: null };
+      let diagonalDistanceOne = { id: 49, x: 3, y: 3, marked: false, piece: null };
+      let diagonalDistanceTwo = { id: 48, x: 2, y: 2, marked: false, piece: null };
+      let orthogonal = { id: 47, x: 4, y: 3, marked: false, piece: null };
 
       let squares = [
         origin,
@@ -352,13 +352,13 @@ describe('potentialJumpDestinations', () => {
   describe('when not king', () => {
     it('must return diagonal squares 2 square away in any direction', () => {
       let piece = { id: 1, playerNumber: 1, king: false, selected: false };
-      let origin = { id: 33, x: 4, y: 3, marked: false, piece: piece };
+      let origin = { id: 18, x: 4, y: 3, marked: false, piece: piece };
 
-      let diagonalDistanceInDirectionOne = { id: 38, x: 5, y: 2, marked: false, piece: null };
-      let diagonalDistanceInDirectionTwo = { id: 42, x: 6, y: 1, marked: false, piece: null };
-      let diagonalDistanceNotInDirectionOne = { id: 28, x: 5, y: 4, marked: false, piece: null };
-      let diagonalDistanceNotInDirectionTwo = { id: 22, x: 6, y: 5, marked: false, piece: null };
-      let orthogonal = { id: 43, x: 4, y: 1, marked: false, piece: null };
+      let diagonalDistanceInDirectionOne = { id: 13, x: 5, y: 2, marked: false, piece: null };
+      let diagonalDistanceInDirectionTwo = { id: 9, x: 6, y: 1, marked: false, piece: null };
+      let diagonalDistanceNotInDirectionOne = { id: 23, x: 5, y: 4, marked: false, piece: null };
+      let diagonalDistanceNotInDirectionTwo = { id: 29, x: 6, y: 5, marked: false, piece: null };
+      let orthogonal = { id: 8, x: 4, y: 1, marked: false, piece: null };
 
       let squares = [
         origin,
@@ -383,8 +383,8 @@ describe('potentialJumpDestinations', () => {
 describe('occupied', () => {
   it('must only return occupied squares', () => {
     let piece = { id: 1, playerNumber: 1, king: false, selected: false };
-    let occupiedSquare = { id: 1, x: 1, y: 1, marked: false, piece: piece };
-    let unoccupiedSquare = { id: 2, x: 2, y: 2, marked: false, piece: null };
+    let occupiedSquare = { id: 50 , x: 1, y: 1, marked: false, piece: piece };
+    let unoccupiedSquare = { id: 49, x: 2, y: 2, marked: false, piece: null };
     let squares = [
       occupiedSquare,
       unoccupiedSquare
@@ -400,8 +400,8 @@ describe('occupied', () => {
 describe('unoccupied', () => {
   it('must only return unoccupied squares', () => {
     let piece = { id: 1, playerNumber: 1, king: false, selected: false };
-    let occupiedSquare = { id: 1, x: 1, y: 1, marked: false, piece: piece };
-    let unoccupiedSquare = { id: 2, x: 2, y: 2, marked: false, piece: null };
+    let occupiedSquare = { id: 50, x: 1, y: 1, marked: false, piece: piece };
+    let unoccupiedSquare = { id: 49, x: 2, y: 2, marked: false, piece: null };
     let squares = [
       occupiedSquare,
       unoccupiedSquare
@@ -417,10 +417,10 @@ describe('unoccupied', () => {
 describe('occupiedByOpponentOf', () => {
   it('must return squares occupied by opponent of player', () => {
     let playerPiece = { id: 1, playerNumber: 1, king: false, selected: false };
-    let occupiedByPlayerSquare = { id: 1, x: 1, y: 1, marked: false, piece: playerPiece };
+    let occupiedByPlayerSquare = { id: 50, x: 1, y: 1, marked: false, piece: playerPiece };
     let opponentPiece = { id: 2, playerNumber: 2, king: false, selected: false };
-    let occupiedByOpponentSquare = { id: 2, x: 1, y: 1, marked: false, piece: opponentPiece };
-    let unoccupiedSquare = { id: 3, x: 2, y: 2, marked: false, piece: null };
+    let occupiedByOpponentSquare = { id: 49, x: 1, y: 1, marked: false, piece: opponentPiece };
+    let unoccupiedSquare = { id: 48, x: 2, y: 2, marked: false, piece: null };
     let squares = [
       occupiedByPlayerSquare,
       occupiedByOpponentSquare,
@@ -436,9 +436,9 @@ describe('occupiedByOpponentOf', () => {
 
 describe('between', () => {
   it('must return squares between from and to', () => {
-    let origin = { id: 1, x: 1, y: 1, marked: false, piece: null }; 
-    let betweenSquare = { id: 2, x: 2, y: 2, marked: false, piece: null }; 
-    let destination = { id: 3, x: 3, y: 3, marked: false, piece: null }; 
+    let origin = { id: 50, x: 1, y: 1, marked: false, piece: null }; 
+    let betweenSquare = { id: 49, x: 2, y: 2, marked: false, piece: null }; 
+    let destination = { id: 48, x: 3, y: 3, marked: false, piece: null }; 
     let squares = [
       origin,
       betweenSquare,
@@ -454,9 +454,9 @@ describe('between', () => {
 
 describe('diagonal', () => {
   it('must return squares diagonal to origin', () => {
-    let origin = { id: 1, x: 1, y: 1, marked: false, piece: null }; 
-    let orthogonalSquare = { id: 2, x: 1, y: 2, marked: false, piece: null }; 
-    let diagonalSquare = { id: 3, x: 2, y: 2, marked: false, piece: null }; 
+    let origin = { id: 50, x: 1, y: 1, marked: false, piece: null }; 
+    let orthogonalSquare = { id: 49, x: 1, y: 2, marked: false, piece: null }; 
+    let diagonalSquare = { id: 48, x: 2, y: 2, marked: false, piece: null }; 
     let squares = [
       origin,
       orthogonalSquare,
@@ -472,9 +472,9 @@ describe('diagonal', () => {
 
 describe('orthogonal', () => {
   it('must return squares orthogonal to origin', () => {
-    let origin = { id: 1, x: 1, y: 1, marked: false, piece: null }; 
-    let orthogonalSquare = { id: 2, x: 1, y: 2, marked: false, piece: null }; 
-    let diagonalSquare = { id: 3, x: 2, y: 2, marked: false, piece: null }; 
+    let origin = { id: 50, x: 1, y: 1, marked: false, piece: null }; 
+    let orthogonalSquare = { id: 49, x: 1, y: 2, marked: false, piece: null }; 
+    let diagonalSquare = { id: 48, x: 2, y: 2, marked: false, piece: null }; 
     let squares = [
       origin,
       orthogonalSquare,
@@ -490,9 +490,9 @@ describe('orthogonal', () => {
 
 describe('orthogonalOrDiagonal', () => {
   it('must return squares orthogonal or diagonal to origin', () => {
-    let origin = { id: 1, x: 1, y: 1, marked: false, piece: null }; 
-    let orthogonalSquare = { id: 2, x: 1, y: 2, marked: false, piece: null }; 
-    let diagonalSquare = { id: 3, x: 2, y: 2, marked: false, piece: null }; 
+    let origin = { id: 50, x: 1, y: 1, marked: false, piece: null }; 
+    let orthogonalSquare = { id: 49, x: 1, y: 2, marked: false, piece: null }; 
+    let diagonalSquare = { id: 48, x: 2, y: 2, marked: false, piece: null }; 
     let squares = [
       origin,
       orthogonalSquare,
@@ -509,9 +509,9 @@ describe('orthogonalOrDiagonal', () => {
 
 describe('allMovesForPlayer', () => {
   it('must return all squares with possible jumps if there are jumps', () => {
-    let origin = { id: 1, x: 3, y: 3, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } }; 
-    let opponentSquare = { id: 2, x: 2, y: 2, marked: false, piece: { id: 2, playerNumber: 2, king: false, selected: false } }; 
-    let jumpSquare = { id: 3, x: 1, y: 1, marked: false, piece: null }; 
+    let origin = { id: 50, x: 3, y: 3, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } }; 
+    let opponentSquare = { id: 49, x: 2, y: 2, marked: false, piece: { id: 2, playerNumber: 2, king: false, selected: false } }; 
+    let jumpSquare = { id: 48, x: 1, y: 1, marked: false, piece: null }; 
     let squares = [
       origin,
       opponentSquare,
@@ -525,8 +525,8 @@ describe('allMovesForPlayer', () => {
   });
 
   it('must return all squares with possible moves if there are no jumps', () => {
-    let origin = { id: 1, x: 3, y: 3, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } }; 
-    let destinationSquare = { id: 2, x: 2, y: 2, marked: false, piece: null }; 
+    let origin = { id: 50, x: 3, y: 3, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } }; 
+    let destinationSquare = { id: 49, x: 2, y: 2, marked: false, piece: null }; 
     let squares = [
       origin,
       destinationSquare
@@ -539,11 +539,11 @@ describe('allMovesForPlayer', () => {
   });
 
   it('must return no moves if there are no moves', () => {
-    let origin = { id: 44, x: 2, y: 1, marked: false, piece: { id: 0, playerNumber: 1, king: false, selected: false } }; 
-    let opponentSquareA = { id: 49, x: 3, y: 0, marked: false, piece: { id: 1, playerNumber: 2, king: false, selected: false } }; 
-    let opponentSquareB = { id: 50, x: 1, y: 0, marked: false, piece: { id: 1, playerNumber: 2, king: false, selected: false } }; 
-    let emptySquareA = { id: 40, x: 1, y: 2, marked: false, piece: null }; 
-    let emptySquareB = { id: 39, x: 3, y: 2, marked: false, piece: null }; 
+    let origin = { id: 7, x: 2, y: 1, marked: false, piece: { id: 0, playerNumber: 1, king: false, selected: false } }; 
+    let opponentSquareA = { id: 2, x: 3, y: 0, marked: false, piece: { id: 1, playerNumber: 2, king: false, selected: false } }; 
+    let opponentSquareB = { id: 1, x: 1, y: 0, marked: false, piece: { id: 1, playerNumber: 2, king: false, selected: false } }; 
+    let emptySquareA = { id: 11, x: 1, y: 2, marked: false, piece: null }; 
+    let emptySquareB = { id: 12, x: 3, y: 2, marked: false, piece: null }; 
     let squares = [
       origin,
       opponentSquareA,
@@ -560,9 +560,9 @@ describe('allMovesForPlayer', () => {
 
 describe('allPossibleJumps', () => {
   it('returns all possible jumps', () => {
-    let origin = { id: 1, x: 3, y: 3, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } };
-    let opponentSquare = { id: 2, x: 2, y: 2, marked: false, piece: { id: 2, playerNumber: 2, king: false, selected: false } };
-    let jumpSquare = { id: 3, x: 1, y: 1, marked: false, piece: null };
+    let origin = { id: 50, x: 3, y: 3, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } };
+    let opponentSquare = { id: 49, x: 2, y: 2, marked: false, piece: { id: 2, playerNumber: 2, king: false, selected: false } };
+    let jumpSquare = { id: 48, x: 1, y: 1, marked: false, piece: null };
     let playerSquares = [
       origin
     ];
@@ -581,8 +581,8 @@ describe('allPossibleJumps', () => {
 
 describe('allPossibleMoves', () => {
   it('returns all possible moves', () => {
-    let origin = { id: 1, x: 3, y: 3, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } };
-    let moveSquare = { id: 2, x: 2, y: 2, marked: false, piece: null };
+    let origin = { id: 50, x: 3, y: 3, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } };
+    let moveSquare = { id: 49, x: 2, y: 2, marked: false, piece: null };
     let playerSquares = [
       origin
     ];
@@ -600,8 +600,8 @@ describe('allPossibleMoves', () => {
 
 describe('deselectSquares', () => {
   it('must deselect squares', () => {
-    let selectedSquare = { id: 1, x: 3, y: 3, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: true } };
-    let unselectedSquare = { id: 1, x: 3, y: 3, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } };
+    let selectedSquare = { id: 50, x: 3, y: 3, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: true } };
+    let unselectedSquare = { id: 49, x: 3, y: 3, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } };
     let squares = [
       selectedSquare,
       unselectedSquare
@@ -616,9 +616,9 @@ describe('deselectSquares', () => {
 
 describe('unmarkSquares', () => {
   it('must unmark squares', () => {
-    let markedSquareA = { id: 1, x: 3, y: 3, piece: null, marked: true }; 
-    let markedSquareB = { id: 2, x: 4, y: 4, piece: null, marked: true }; 
-    let unmarkedSquare = { id: 3, x: 5, y: 5, piece: null, marked: false }; 
+    let markedSquareA = { id: 50, x: 3, y: 3, piece: null, marked: true }; 
+    let markedSquareB = { id: 49, x: 4, y: 4, piece: null, marked: true }; 
+    let unmarkedSquare = { id: 48, x: 5, y: 5, piece: null, marked: false }; 
     let squares = [
       markedSquareA,
       markedSquareB,
@@ -635,8 +635,8 @@ describe('unmarkSquares', () => {
 describe('movePiece', () => {
   describe('when from and to are found', () => {
     it('moves the piece', () => {
-      let origin = { id: 1, x: 3, y: 3, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } };
-      let destination = { id: 2, x: 2, y: 2, marked: false, piece: null };
+      let origin = { id: 50, x: 3, y: 3, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } };
+      let destination = { id: 49, x: 2, y: 2, marked: false, piece: null };
 
       let squares = [ 
         origin,
@@ -647,8 +647,8 @@ describe('movePiece', () => {
       expect(result).toBe(true);
 
       let expected = [
-        { id: 1, x: 3, y: 3, marked: false, piece: null },
-        { id: 2, x: 2, y: 2, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } }
+        { id: 50, x: 3, y: 3, marked: false, piece: null },
+        { id: 49, x: 2, y: 2, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } }
       ];
       expect(squares).toEqual(expected);
     });
@@ -656,9 +656,9 @@ describe('movePiece', () => {
 
   describe('when capture is found', () => {
     it('removes the captured piece', () => {
-      let origin = { id: 1, x: 3, y: 3, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } };
-      let between = { id: 2, x: 2, y: 2, marked: false, piece: { id: 2, playerNumber: 2, king: false, selected: false } };
-      let destination = { id: 3, x: 3, y: 3, marked: false, piece: null };
+      let origin = { id: 50, x: 3, y: 3, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } };
+      let between = { id: 49, x: 2, y: 2, marked: false, piece: { id: 2, playerNumber: 2, king: false, selected: false } };
+      let destination = { id: 48, x: 3, y: 3, marked: false, piece: null };
 
       let squares = [
         origin,
@@ -670,9 +670,9 @@ describe('movePiece', () => {
       expect(result).toBe(true);
 
       let expected = [
-        { id: 1, x: 3, y: 3, marked: false, piece: null },
-        { id: 2, x: 2, y: 2, marked: false, piece: null },
-        { id: 3, x: 3, y: 3, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } },
+        { id: 50, x: 3, y: 3, marked: false, piece: null },
+        { id: 49, x: 2, y: 2, marked: false, piece: null },
+        { id: 48, x: 3, y: 3, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } },
       ];
 
       expect(squares).toEqual(expected);
@@ -681,8 +681,8 @@ describe('movePiece', () => {
 
   describe('when from and to are not found', () => {
     it('returns false', () => {
-      let origin = { id: 1, x: 3, y: 3, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } };
-      let destination = { id: 2, x: 2, y: 2, marked: false, piece: null };
+      let origin = { id: 50, x: 3, y: 3, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } };
+      let destination = { id: 49, x: 2, y: 2, marked: false, piece: null };
 
       let squares = [ 
         origin,
@@ -693,8 +693,8 @@ describe('movePiece', () => {
       expect(result).toBe(false);
 
       let expected = [
-        { id: 1, x: 3, y: 3, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } },
-        { id: 2, x: 2, y: 2, marked: false, piece: null }
+        { id: 50, x: 3, y: 3, marked: false, piece: { id: 1, playerNumber: 1, king: false, selected: false } },
+        { id: 49, x: 2, y: 2, marked: false, piece: null }
       ];
 
       expect(squares).toEqual(expected); 
