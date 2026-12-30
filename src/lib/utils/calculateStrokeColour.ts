@@ -1,9 +1,17 @@
-const calculateStrokeColour = function(playerNumber: number): string {
+const calculateStrokeColour = function(playerNumber: number, reverse: boolean=false): string {
   switch (playerNumber) {
     case 1:
-      return '#3cc5de';
+      if (reverse) {
+        return '#303030';
+      } else {
+        return '#3cc5de';
+      }
     case 2:
-      return '#303030';
+      if (reverse) {
+        return '#3cc5de';
+      } else {
+        return '#303030';
+      }
     default:
       return '#000000';
   }

@@ -1,12 +1,20 @@
-const calculateBackgroundColour = function(playerNumber: number, selected: boolean): string {
+const calculateBackgroundColour = function(playerNumber: number, selected: boolean, reverse: boolean=false): string {
   if (selected) {
     return '#ffffff';
   } else {
     switch (playerNumber) {
       case 1:
-        return '#303030';
+        if (reverse) {
+          return '#3cc5de';
+        } else {
+          return '#303030';
+        }
       case 2:
-        return '#3cc5de';
+        if (reverse) {
+          return '#303030';
+        } else {
+          return '#3cc5de';
+        }
       default:
         return '#ffffff';
     }

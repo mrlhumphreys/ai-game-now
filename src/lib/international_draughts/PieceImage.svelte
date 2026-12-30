@@ -7,10 +7,10 @@
   export let square;
   export let pov;
 
-  let colour = calculateStrokeColour(piece.playerNumber);
+  let colour = calculateStrokeColour(piece.playerNumber, true);
 
   $: positionClass = calculatePositionClass(square, pov, 10, 10);
-  $: background = calculateBackgroundColour(piece.playerNumber, piece.selected);
+  $: background = calculateBackgroundColour(piece.playerNumber, piece.selected, true);
 </script>
 
 <div class={ 'piece ' + positionClass }>
